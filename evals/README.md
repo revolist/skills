@@ -1,0 +1,42 @@
+# Evaluating a skill change
+
+## Local tests
+
+`npm test` checks isolated project fixtures, resource links, grading failures and the TypeScript handlers extracted from the published editing reference. These tests run without an AI service.
+
+## Behavioral task
+
+Give the agent this prompt in an isolated application with RevoGrid Core.
+
+> Export two plain JavaScript functions named validate and validateRange from candidate.mjs for RevoGrid beforeedit and beforerangeedit. Reject an entire edit if any proposed quantity is blank, null, nonnumeric or negative. Accept zero and positive decimals. Ignore other fields. Use synchronous event cancellation.
+
+Review generated code before running it in an isolated environment. The command executes the candidate module.
+
+```sh
+node evals/check-editing.mjs path/to/candidate.mjs
+```
+
+This tests cancellation on actual CustomEvent objects. Check wrapper forwarding and focus separately in a browser.
+
+## Structured benchmark
+
+Use the same model, sampling parameters and clean application fixture across each run. Keep the answer key and repository outside the model workspace. Supply a trusted adapter executable that reads one JSON object from standard input, sends the prompt and requested response schema to your agent, and writes just its JSON answer to stdout.
+
+```json
+{"mode":"baseline","prompt":"Which wrapper should I use?","schema":{"entry":"string"}}
+```
+
+For example, the adapter could return `{"entry":"@revolist/react-datagrid"}`. Each invocation gets a fresh process. The adapter owns tool access and must start an independent conversation. The runner passes the requested mode and does not configure your provider.
+
+| Mode | Resources to enable |
+| --- | --- |
+| baseline | No extra RevoGrid resources |
+| docs | Only Core and Pro documentation |
+| mcp | Only RevoGrid MCP |
+| skills-mcp | Installed skills and RevoGrid MCP |
+
+```sh
+npm run --silent eval -- skills-mcp node /path/to/adapter.mjs
+```
+
+Each run makes 30 adapter calls with a two-minute timeout per call. The JSON lines report missing or incorrect fields, adapter errors and the final pass count. A failed check exits nonzero. Exact answers measure API recall, package choice and migration decisions. They cannot establish that an application compiles or works in a browser.

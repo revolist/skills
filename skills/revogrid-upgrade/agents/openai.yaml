@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Upgrade"
+  short_description: "Plan and verify RevoGrid version migrations"
+  default_prompt: "Use $revogrid-upgrade to check my installed versions and plan a compatible upgrade."

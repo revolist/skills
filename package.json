@@ -1,0 +1,9 @@
+{
+  "name": "revolist-skills",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test evals/*.test.mjs",
+    "eval": "node evals/run.mjs"
+  }
+}

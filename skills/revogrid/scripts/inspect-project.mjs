@@ -1,0 +1,233 @@
+// Node built-ins only. Never load app modules or evaluate configuration.
+import {
+  existsSync,
+  lstatSync,
+  readFileSync,
+  readdirSync,
+  realpathSync,
+} from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { createRequire } from 'node:module';
+
+const root = realpathSync(process.argv[2] || '.');
+function read(path, max = 512000) {
+  try {
+    const stat = lstatSync(path);
+    if (stat.isFile() && stat.size <= max) return readFileSync(path, 'utf8');
+  } catch {
+    /* Missing or unreadable file */
+  }
+}
+function manifest(dir) {
+  try {
+    return JSON.parse(read(join(dir, 'package.json')));
+  } catch {
+    return null;
+  }
+}
+const app = manifest(root);
+if (!app) {
+  console.error(
+    'Pass an application directory containing a readable package.json',
+  );
+  process.exit(1);
+}
+const deps = {
+  ...app.peerDependencies,
+  ...app.devDependencies,
+  ...app.dependencies,
+};
+const frameworks = {
+  react: 'react',
+  vue: 'vue',
+  angular: '@angular/core',
+  svelte: 'svelte',
+};
+const wrappers = {
+  react: '@revolist/react-datagrid',
+  vue: '@revolist/vue3-datagrid',
+  angular: '@revolist/angular-datagrid',
+  svelte: '@revolist/svelte-datagrid',
+};
+const core = '@revolist/revogrid';
+const packages = {};
+const warnings = [];
+function installed(dir, name) {
+  for (const base of createRequire(join(dir, 'package.json')).resolve.paths(
+    name,
+  ) || []) {
+    const location = join(base, name);
+    const pkg = manifest(location);
+    if (pkg) return { dir: realpathSync(location), pkg };
+  }
+}
+function version(value) {
+  return typeof value === 'string' &&
+    /^[~^<>=*v\d][0-9A-Za-z.*+<>=~^| -]*$/.test(value)
+    ? value
+    : null;
+}
+for (const name of Object.keys(deps).sort()) {
+  if (
+    !/^@revolist\/[a-z0-9-]+$/.test(name) &&
+    !Object.values(frameworks).includes(name)
+  )
+    continue;
+  const dep = installed(root, name);
+  packages[name] = {
+    declared: version(deps[name]),
+    installed: version(dep?.pkg.version),
+  };
+  const { declared, installed: actual } = packages[name];
+  if (actual && /^\d+\.\d+\.\d+$/.test(declared) && declared !== actual)
+    warnings.push('version mismatch ' + name);
+  if (!dep) warnings.push('unresolved ' + name);
+  if (
+    dep &&
+    name !== core &&
+    (dep.pkg.dependencies?.[core] || dep.pkg.peerDependencies?.[core])
+  ) {
+    const resolved = installed(dep.dir, core);
+    packages[name].core = version(resolved?.pkg.version);
+    packages[name].requiresCore = version(
+      dep.pkg.dependencies?.[core] || dep.pkg.peerDependencies?.[core],
+    );
+    const { core: actualCore, requiresCore } = packages[name];
+    if (
+      actualCore &&
+      /^\d+\.\d+\.\d+$/.test(requiresCore) &&
+      requiresCore !== actualCore
+    )
+      warnings.push('Core version mismatch for ' + name);
+    if (!resolved) warnings.push('unresolved Core for ' + name);
+  }
+}
+const versions = [
+  ...new Set(
+    [
+      packages[core]?.installed,
+      ...Object.values(packages).map((p) => p.core),
+    ].filter(Boolean),
+  ),
+];
+if (versions.length > 1) warnings.push('multiple Core versions');
+const detected = Object.keys(frameworks).filter(
+  (f) => packages[frameworks[f]] || packages[wrappers[f]],
+);
+let manager = app.packageManager?.split('@')[0];
+if (!['npm', 'pnpm', 'yarn', 'bun'].includes(manager)) manager = null;
+for (let dir = root; !manager; dir = dirname(dir)) {
+  manager =
+    [
+      ['pnpm-lock.yaml', 'pnpm'],
+      ['yarn.lock', 'yarn'],
+      ['package-lock.json', 'npm'],
+      ['bun.lock', 'bun'],
+      ['bun.lockb', 'bun'],
+    ].find(([file]) => existsSync(join(dir, file)))?.[1] || null;
+  if (dir === dirname(dir)) break;
+}
+const files = [];
+const skip = new Set([
+  'node_modules',
+  'dist',
+  'build',
+  'coverage',
+  'vendor',
+  'out',
+  'target',
+]);
+let budget = 10000,
+  bytes = 32 * 1024 * 1024;
+function scan(dir) {
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    warnings.push('unreadable directory');
+    return;
+  }
+  for (const entry of entries) {
+    if (--budget < 0 || bytes <= 0) return;
+    if (entry.name.startsWith('.') || skip.has(entry.name)) continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!existsSync(join(path, 'package.json'))) scan(path);
+      continue;
+    }
+    if (
+      !entry.isFile() ||
+      !/\.(?:[cm]?[jt]sx?|vue|svelte|html)$/.test(path) ||
+      path.endsWith('.d.ts')
+    )
+      continue;
+    const code = read(path);
+    if (code === undefined) {
+      warnings.push('skipped large or unreadable source');
+      continue;
+    }
+    bytes -= Buffer.byteLength(code);
+    if (
+      !/@revolist\/(?:revogrid|[a-z0-9]+-datagrid)|<revo-grid\b|<(?:RevoGrid|VGrid)\b/.test(
+        code,
+      )
+    )
+      continue;
+    files.push({
+      path: relative(root, path),
+      features: [
+        'filter',
+        'sortable',
+        'cellTemplate',
+        'editor',
+        'plugins',
+        'beforeedit',
+        'beforerangeedit',
+        'afteredit',
+        'theme',
+      ].filter((key) => new RegExp('\\b(?:on)?' + key + '\\b', 'i').test(code)),
+      plugins: [...new Set(code.match(/\b[A-Z]\w*Plugin\b/g) || [])],
+      styles: [...new Set(code.match(/@revolist\/[\w/-]+\.css/g) || [])],
+      theme: code.match(
+        /\btheme\s*[:=]\s*['"](default|material|compact|darkMaterial|darkCompact|dark)['"]/,
+      )?.[1],
+    });
+  }
+}
+scan(root);
+if (budget < 0 || bytes <= 0) warnings.push('scan truncated');
+console.log(
+  JSON.stringify(
+    {
+      frameworks: detected.length
+        ? detected
+        : packages[core] || files.length
+          ? ['vanilla']
+          : [],
+      packageManager: manager,
+      productPackages: Object.keys(packages).filter((name) =>
+        /^@revolist\/(?:revogrid-(?:pro|enterprise|essential)|pivot|gantt|scheduler|kanban|charts|revogrid-collaborative-editing)$/.test(
+          name,
+        ),
+      ),
+      packages,
+      coreVersions: versions,
+      typescript: !!deps.typescript || existsSync(join(root, 'tsconfig.json')),
+      tools: [
+        'vite',
+        'next',
+        'nuxt',
+        '@angular/cli',
+        '@sveltejs/kit',
+        'webpack',
+      ].filter((name) => name in deps),
+      scripts: Object.keys(app.scripts || {}).filter((name) =>
+        /^(?:test|build|lint|type-?check|check|e2e)(?::[\w-]+)*$/.test(name),
+      ),
+      files,
+      warnings: [...new Set(warnings)],
+    },
+    null,
+    2,
+  ),
+);

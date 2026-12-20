@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Pro"
+  short_description: "Verify editions and integrate paid grid plugins"
+  default_prompt: "Use $revogrid-pro to verify feature availability and integrate the plugin into my existing grid."

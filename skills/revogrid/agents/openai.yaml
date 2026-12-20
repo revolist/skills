@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid"
+  short_description: "Build and debug framework-native grids"
+  default_prompt: "Use $revogrid to inspect my application and implement the requested grid behavior."
