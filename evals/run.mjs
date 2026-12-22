@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import { cases, grade } from './cases.mjs';
 const [mode, adapter, ...args] = process.argv.slice(2);
-const modes = ['baseline', 'docs', 'mcp', 'skills-mcp'];
+const modes = ['baseline', 'docs', 'mcp', 'skills', 'skills-mcp'];
 if (!modes.includes(mode) || !adapter) {
   console.error(
-    'Usage: npm run eval -- <baseline|docs|mcp|skills-mcp> <adapter executable> [args...]',
+    'Usage: npm run eval -- <baseline|docs|mcp|skills|skills-mcp> <adapter executable> [args...]',
   );
   process.exit(2);
 }

@@ -1,21 +1,21 @@
 ---
 name: revogrid
-description: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, virtualization and grid events. For version changes use revogrid-upgrade.
+description: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, virtualization and grid events. Use revogrid-pro for paid integrations and revogrid-upgrade for package migrations.
 ---
 
 # RevoGrid application development
 
 ## Identify the application
 
-Run `node "<this skill directory>/scripts/inspect-project.mjs" "<app directory>"` locally, substituting both paths. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. If Node is unavailable, inspect the manifest, lockfile, wrapper declarations and grid component directly.
+When you have a shell with Node 22.18+, run `node "<this skill directory>/scripts/inspect-project.mjs" "<app directory>"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.
 
 Keep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.
 
 ## Resolve the contract
 
-- If RevoGrid MCP is connected, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.
-- Use `inspect_revogrid_api` for the specific public event, prop or type. Ask `find_examples` for the framework, product, version and feature. Use `product: "core"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.
-- Offline, use installed declarations and examples. Online fallback is the [Core index](https://rv-grid.com/llms.txt). Follow only relevant links. The installed public API determines what compiles. Never assume a newer example works on older releases.
+- When the relevant [RevoGrid MCP](https://rv-grid.com/guide/mcp) tools are available, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.
+- When available, use `inspect_revogrid_api` for the specific public event, prop or type. Filter `find_examples` by framework, product and version. Use `product: "core"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.
+- Use installed declarations and local examples when an MCP tool is unavailable or inconclusive. The [Core index](https://rv-grid.com/llms.txt) links to online guides. Confirm the installed version exposes each API before using it.
 - Send only relevant public package names, versions and configuration property names to MCP. Keep source, application data and credentials local.
 
 ## Implement and verify
@@ -24,4 +24,4 @@ Keep the project's framework, package manager, state ownership and test conventi
 - For validation, paste, persistence, editors or renderers, read [editing and rendering](references/editing.md).
 - For a blank grid, scrolling, stale values or slow rendering, read [diagnostics](references/diagnostics.md).
 - For custom plugins, inspect the installed plugin interfaces and examples. Prefer supported providers and grid events. Avoid extending the host element with ad hoc callbacks.
-- With MCP, pass structured imports and configuration to `validate_revogrid_usage`. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.
+- When `validate_revogrid_usage` is available, pass structured imports and configuration key names. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.

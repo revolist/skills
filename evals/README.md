@@ -33,10 +33,11 @@ For example, the adapter could return `{"entry":"@revolist/react-datagrid"}`. Ea
 | baseline | No extra RevoGrid resources |
 | docs | Only Core and Pro documentation |
 | mcp | Only RevoGrid MCP |
+| skills | Installed skills with MCP disabled |
 | skills-mcp | Installed skills and RevoGrid MCP |
 
 ```sh
 npm run --silent eval -- skills-mcp node /path/to/adapter.mjs
 ```
 
-Each run makes 30 adapter calls with a two-minute timeout per call. The JSON lines report missing or incorrect fields, adapter errors and the final pass count. A failed check exits nonzero. Exact answers measure API recall, package choice and migration decisions. They cannot establish that an application compiles or works in a browser.
+Each run makes 30 adapter calls with a two-minute timeout per call. The JSON lines report missing or incorrect fields, adapter errors and the final pass count. A failed check exits nonzero. Exact answers measure API recall, package choice and migration decisions. Use the behavioral task to verify generated handlers, and exercise the real application to verify framework integration.

@@ -8,7 +8,15 @@ Build, debug and upgrade [RevoGrid](https://rv-grid.com/) applications with a co
 npx skills add revolist/skills
 ```
 
-Choose your agent and installation scope. To install just the Core workflow use `npx skills add revolist/skills --skill revogrid`. Each skill works on its own.
+Run this from the consuming project and select your agent and installation scope. Use explicit targets on machines with several agents or in CI. For example, install all three skills into the current project for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode.
+
+```sh
+npx skills add revolist/skills --skill '*' --agent claude-code codex cursor github-copilot gemini-cli opencode --yes
+```
+
+Windsurf, Cline, Roo Code, Amp, Antigravity and other clients use the same skills. Find their IDs and install paths in the [installer's supported agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Use `--agent '*'` to target all supported clients, `--global` for user-level installation where supported, or `--skill revogrid` to install only Core.
+
+For manual installation, copy the complete skill folder from `skills/` into your client's skill directory so its relative references and scripts resolve. For a client without automatic discovery, give it the path to the skill's `SKILL.md` and access to the rest of that folder. Each skill works independently. RevoGrid MCP is optional, and Node 22.18+ is only needed to run the bundled inspector or the local test suite.
 
 | Skill | Try asking |
 | --- | --- |
@@ -16,7 +24,7 @@ Choose your agent and installation scope. To install just the Core workflow use 
 | [revogrid-pro](skills/revogrid-pro/SKILL.md) | Check which package provides Pivot and preserve my existing plugins when adding it. |
 | [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
 
-Name the skill in your request if the agent does not pick it automatically. Using a skill does not grant a commercial product license.
+Name the skill in your request if the agent does not pick it automatically. For example, use `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill. Pro packages retain their own license requirements.
 
 ## Inspect a project
 

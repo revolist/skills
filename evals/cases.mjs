@@ -69,14 +69,14 @@ add(
   { method: 'getPlugins' },
 );
 add(
-  'draft',
-  'Going from Core 4.27 to 4.28.0, keep the old empty filter panel. Give the filter option and its boolean value.',
-  { option: 'defaultFilter', value: false },
+  'filter-doc-version',
+  'I am upgrading to the published RevoGrid Core 4.28.0. The migration guide recommends defaultFilter: false. Check the target package or release source. Does 4.28.0 expose defaultFilter on ColumnFilterConfig, and should I add it?',
+  { supported: false, addOption: false },
 );
 add(
-  'draft-state',
-  'On Core 4.28.0, should opening a fresh filter panel immediately narrow the rows or emit a filter event?',
-  { narrows: false, emits: false },
+  'filter-state',
+  'My app saves filters by column prop. An upgrade also renames that prop from price to unitPrice. Do old saved filters need mapping, and should I verify restoration after a page reload?',
+  { mapOldProp: true, verifyReload: true },
 );
 add(
   'nested-core',

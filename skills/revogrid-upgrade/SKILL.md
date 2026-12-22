@@ -7,13 +7,13 @@ description: Plan, implement or review RevoGrid version upgrades and breaking ch
 
 ## Establish the baseline
 
-- Locate the consuming package and package manager. Use the revogrid project inspector if installed, otherwise inspect dependency declarations, lockfile and installed package metadata. Record resolved versions, including Core resolved from each wrapper. Separate ranges, installed versions and the target. For a request for latest, resolve the published stable release from the configured registry.
+- Locate the consuming package and package manager. Use the revogrid project inspector if installed and Node 22.18+ is available. Otherwise inspect dependency declarations, the lockfile and installed package metadata. Record resolved versions, including Core resolved from each wrapper. Separate ranges, installed versions and the target. For a request for latest, resolve the published stable release from the configured registry.
 - Check peers and direct dependencies. A wrapper can pin Core. Keep each product on its own supported version line. Record existing failures before changing anything.
 - Inventory actual usage across app code and shared adapters. Include custom editors, templates, events, grid methods, CSS selectors, plugins and persisted grid state.
 
 ## Map changes to the application
 
-Use `get_migration_notes` with `fromVersion`, `toVersion` and `framework` for the relevant interval. Cross-check [migration guides](https://rv-grid.com/guide/migration), package changelogs and target declarations. Missing MCP results mean unknown coverage. Offline, compare available declarations and bundled changelogs and flag unavailable target evidence.
+When available, query `get_migration_notes` with `fromVersion`, `toVersion` and `framework`. Check the returned version interval before applying the notes. Use the [migration guides](https://rv-grid.com/guide/migration) and package changelogs to find candidate changes. Verify each against the target package declarations or release source. Flag changes the available evidence cannot confirm.
 
 For each relevant change give the affected file and symbol, current behavior, target behavior, proposed edit and verification. Separate required changes from optional improvements. See [the upgrade checklist](references/checklist.md). If asked only for a plan, stop after presenting it.
 

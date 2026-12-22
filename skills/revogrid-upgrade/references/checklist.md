@@ -8,11 +8,15 @@
 | State | Saved filters, column IDs, sort order, hidden and pinned columns |
 | Runtime | Mount, scroll, edit, paste, cancel and remount without duplicate listeners |
 
-## Example — crossing Core 4.28.0
+## Example — filter panel behavior
 
-The [migration guide](https://rv-grid.com/guide/migration) documents a visible draft condition in an empty filter panel. Determine whether the application relies on the old empty panel. A draft by itself should leave the data unchanged. If retaining the old behavior is required, merge `defaultFilter: false` into the existing filter options. Preserve custom operators. Avoid enabling filtering on a grid where it was disabled.
+If a guide suggests a new filter option, inspect `ColumnFilterConfig` and its implementation in the target release first. For example, the `defaultFilter` option described in the [migration guide](https://rv-grid.com/guide/migration) is absent from [Core 4.28.0's release source](https://github.com/revolist/revogrid/blob/v4.28.0/src/plugins/filter/filter.types.ts). Keep the existing filter configuration for that release.
 
-Open the panel, assert row count and filter state, enter a value, then clear it. Check persisted filters after reload.
+When the application's filter behavior is in scope, compare row count and filter state before and after opening the panel. Apply a value, clear it and reload to verify persisted filters.
+
+## Pro product packaging
+
+For migrations from the legacy Enterprise umbrella, resolve product imports and stylesheets separately. Pivot uses `@revolist/pivot` and Gantt uses `@revolist/gantt`. Shared grid plugins use `@revolist/revogrid-pro`. Check the target releases before replacing imports from `@revolist/revogrid-enterprise`.
 
 ## Rollback
 
