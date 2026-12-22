@@ -1,0 +1,18 @@
+# Test grid interactions
+
+Exercise the grid through the same wrapper, events and data flow the feature uses. Render enough rows to verify behavior outside the first viewport.
+
+## Find a cell by its data
+
+Give the test a durable row ID and column prop. Use accessible roles and names when they are unique. For ambiguous values, attach a deterministic test marker through `cellProperties` derived from the current row model and column prop.
+
+Resolve the virtual row index from `await grid.getVisibleSource('rgRow')` after sorting and filtering. Scroll with `scrollToRow` and, for a main-viewport column, `scrollToColumnProp`. Wait for the cell via a locator before interacting. Pinned rows and columns have separate sections. A row outside the filtered view needs a different test setup.
+
+## Assert behavior at both levels
+
+- Commit a keyboard edit and assert the resulting cell text and record value. Cancel with Escape and check that neither changed. Include a rejected value and verify the accepted-edit handler stays idle.
+- Test a paste with one valid and one invalid value. Verify all affected records remain unchanged and then send an accepted paste to exercise the same range path. A synthetic `ClipboardEvent` on a focused cell exercises the grid paste handler. Use native clipboard checks for requirements involving clipboard permissions or OS-level copy and paste.
+- Unmount and remount the host. Check that the grid initializes again and one action yields one commit. If the feature owns subscriptions, also verify that removed instances stop receiving events.
+- Use condition-based waits for async rendering and state. Re-locate cells after scrolling, sorting or replacing rows. Assert the record ID and resulting state instead of the number of rendered rows or an incidental CSS class.
+
+The [runnable Playwright project](../assets/usage-demo/README.md) tests a record below the initial viewport, sorts and filters before editing, and checks that keyboard and clipboard interactions update the intended records. See [the spec](../assets/usage-demo/tests/usage.spec.ts) and [edit event contracts](editing.md).

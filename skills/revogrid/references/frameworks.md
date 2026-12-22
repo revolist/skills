@@ -23,4 +23,14 @@ grid.source = [{ id: 1, name: 'Ada' }]
 document.body.append(grid)
 ```
 
-For SSR, isolate browser-only registration in the framework's client lifecycle. Confirm the first cell renders Ada before adding business logic.
+## SSR and hydration
+
+Render a deterministic shell on the server and during the first client render. Reserve a measurable grid area. Load the browser grid module after hydration when its wrapper, loader or plugins access browser globals. If the wrapper already registers RevoGrid, let it own registration. A direct Web Component integration can call `defineCustomElements()` through the browser entry point.
+
+- **React**: Import the grid component from an effect or use the host's supported client-only loader. The [runnable React example](../assets/usage-demo/README.md) prerenders the shell with `renderToString`, hydrates it with `hydrateRoot`, and loads the React wrapper after mount.
+- **Vue and Svelte**: Use `onMounted` or `onMount` for browser-only loading. Render the same placeholder until the browser component is ready.
+- **Angular**: Use a browser-only entry point or `afterNextRender` for browser-specific setup. Keep the server HTML and initial client template consistent.
+
+Read the wrapper ref after mount and wait for grid initialization before calling grid methods. Element registration and grid readiness are separate. If the installed wrapper exposes `aftergridinit`, it can signal that commands needing providers may run. Prefer wrapper event bindings for React, Vue, Angular or Svelte. Release any manually attached listeners and subscriptions on unmount and ignore async results from a discarded mount.
+
+Test the server HTML with scripts disabled, then enable scripts and wait for the first visible cell. Check for hydration errors, and exercise an interaction after remount. Read [state persistence](state-persistence.md) before restoring preferences from browser storage.

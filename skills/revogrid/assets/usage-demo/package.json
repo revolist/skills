@@ -1,0 +1,24 @@
+{
+  "name": "revogrid-usage-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build && vite build --ssr src/server.tsx --outDir .server && node prerender.mjs",
+    "preview": "vite preview",
+    "test": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@revolist/react-datagrid": "4.35.0",
+    "@revolist/revogrid": "4.35.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

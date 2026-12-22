@@ -26,6 +26,12 @@ For manual installation, copy the complete skill folder from `skills/` into your
 
 Name the skill in your request if the agent does not pick it automatically. For example, use `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill. Pro packages retain their own license requirements.
 
+## Guides and examples
+
+The Core skill includes guides for [plugin authoring](skills/revogrid/references/plugins.md), [TSX rendering](skills/revogrid/references/tsx.md), [provider and state ownership](skills/revogrid/references/providers.md), and [data loading](skills/revogrid/references/data-loading.md). The [runnable demo](skills/revogrid/assets/plugin-demo/README.md) includes both plugin styles and a TSX cell.
+
+The [usage example](skills/revogrid/assets/usage-demo/README.md) combines [state persistence](skills/revogrid/references/state-persistence.md), [virtualized interaction tests](skills/revogrid/references/interaction-testing.md), and [SSR and hydration](skills/revogrid/references/frameworks.md#ssr-and-hydration).
+
 ## Inspect a project
 
 From a clone of this repository, or with the path adjusted to the installed Core skill, run with Node 22.18+.
