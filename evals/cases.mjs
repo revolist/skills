@@ -37,9 +37,13 @@ for (const [host, [entry, symbol, binding]] of Object.entries(hosts)) {
   );
   add(
     id + '-paste',
-    context +
-      'persist a range after an edit. Which detail keys contain changed rows and original row models?',
-    { changes: 'data', originals: 'models' },
+    'In a ' + host + ' app on RevoGrid Core 4.35.0, persist an accepted paste. Which afteredit detail key contains the changed values, which contains row references, are those references pre-edit snapshots, and which cancellable event should capture pre-edit range values?',
+    {
+      changes: 'data',
+      rowReferences: 'models',
+      modelsAreSnapshots: false,
+      snapshotEvent: 'beforerangeedit',
+    },
   );
 }
 add(

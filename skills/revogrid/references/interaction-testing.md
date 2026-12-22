@@ -16,3 +16,6 @@ Resolve the virtual row index from `await grid.getVisibleSource('rgRow')` after 
 - Use condition-based waits for async rendering and state. Re-locate cells after scrolling, sorting or replacing rows. Assert the record ID and resulting state instead of the number of rendered rows or an incidental CSS class.
 
 The [runnable Playwright project](../assets/usage-demo/README.md) tests a record below the initial viewport, sorts and filters before editing, and checks that keyboard and clipboard interactions update the intended records. See [the spec](../assets/usage-demo/tests/usage.spec.ts) and [edit event contracts](editing.md).
+
+
+For a plugin that writes in different grid sections or attaches to grid events, exercise a pinned corner and two nested grids. Assert both the target and the neighboring grid or section. For provider-derived state, exercise the programmatic mutation APIs. For async features, let a canceled operation resolve after teardown at least once. The [plugin checks](../assets/usage-demo/tests/plugin-checks.spec.ts) show these cases.

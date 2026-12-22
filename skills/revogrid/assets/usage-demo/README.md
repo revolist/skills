@@ -16,3 +16,12 @@ The test command builds the React app, prerenders its initial HTML and runs Play
 - Read [the browser tests](tests/usage.spec.ts) to see how to locate a virtual row by ID, commit and cancel keyboard edits, and validate both accepted and rejected paste ranges.
 
 The page prerenders a React shell and mounts the real grid in the browser. The example persists view preferences locally. It keeps cell edits in memory.
+
+## Plugin regression checks
+
+The preview also serves `/plugin-checks.html`. Run `npx playwright test plugin-checks.spec.ts` after building to exercise the [focused browser checks](tests/plugin-checks.spec.ts).
+
+- A nested grid edits and pastes without invoking its parent's validator. The paste test checks previous values and live row model references.
+- An update at a pinned row and pinned column leaves the neighboring cells alone.
+- Programmatic row and column changes invalidate a derived summary and plugin removal disposes its subscriptions.
+- Late responses from superseded requests or destroyed plugins stay out of the active grid.

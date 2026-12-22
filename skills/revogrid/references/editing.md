@@ -19,7 +19,13 @@ function validateRange(event: CustomEvent<HTMLRevoGridElementEventMap['beforeran
 }
 ```
 
-For persistence narrow `afteredit` detail with `'models' in detail`. In the range branch pair each entry in `data` with `models[Number(index)]`. Handle unavailable models explicitly. In the single branch use `model`, `prop` and `val`. Persist against a stable business ID. A visible index can change after sorting. Avoid sending the same edit from both before and after handlers.
+## Persist edits and capture previous values
+
+Narrow `afteredit` detail with `'models' in detail`. For ranges, `data` holds the changed values. Pair each row patch with `models[Number(index)]` to resolve its business ID and handle missing models explicitly. In the single branch use `model`, `prop` and `val`.
+
+The models are live references. Core 4.35.0 updates them before emitting `afteredit`. For undo or audit, copy the previous values synchronously in `beforeedit` or `beforerangeedit`, indexed by business ID and column prop. Publish the change only after confirmation through `afteredit`. Discard drafts for canceled or superseded edits.
+
+Event row coordinates are local to the row section in `detail.type`. Resolve the record independently of its position after sorting, filtering or pinning. The [nested paste check](../assets/usage-demo/tests/plugin-checks.spec.ts) asserts both the before-event snapshot and the live values after commit.
 
 Use `cellTemplate` for display. An editor owns draft state, save, cancel and keyboard focus. Use the wrapper adapter for framework components. Keep expensive calculations and subscriptions outside cell rendering.
 

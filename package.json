@@ -1,9 +1,22 @@
 {
   "name": "revolist-skills",
   "private": true,
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.20"
+  },
   "scripts": {
     "test": "node --test evals/*.test.mjs",
     "eval": "node evals/run.mjs"
+  },
+  "version": "0.1.0",
+  "bin": {
+    "revogrid-setup": "./scripts/setup.mjs"
+  },
+  "files": [
+    "scripts/setup*.mjs"
+  ],
+  "dependencies": {
+    "add-mcp": "2.8.0",
+    "skills": "1.12.2"
   }
 }

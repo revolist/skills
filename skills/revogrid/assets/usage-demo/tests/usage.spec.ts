@@ -222,7 +222,9 @@ test('edits the intended virtual row and cancels invalid single edits and mixed 
   await revealRow(page, target);
   await expect(quantityCell(page, target)).toHaveText('20');
   await expect(page.getByLabel('Committed edits')).toHaveText('0');
-  await editQuantity(page, target, '21', 'Enter');
+  await quantityCell(page, target).dblclick();
+  await editInput(page).fill('21');
+  await editInput(page).press('Enter');
   await expect(quantityCell(page, target)).toHaveText('21');
   await expect(page.getByLabel('Committed edits')).toHaveText('1');
 });

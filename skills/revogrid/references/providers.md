@@ -16,3 +16,13 @@ Read [editing and rendering](editing.md) before patching user edits. A provider 
 Use the owning provider's focused operation for a plugin update. Reach for a full grid refresh only when the installed API has no narrower notification path. Resolve rendered row positions after sorting or filtering and account for pinned sections. A row index or a cell node is a temporary view coordinate, so persist using business IDs.
 
 Verify an update with sorting or filtering active and after scrolling the grid out of and back into view. Check the underlying row identity and the final visible value. For nested grids or several mounted instances, verify that the update affects only the owning grid.
+
+## Resolve a pinned cell before writing
+
+Treat row position, column position and their sections as one address. Locate the business record in the relevant visible row section and the column prop in the relevant column section. Pass both section names with the virtual coordinates to `setDataAt`. Row 0 and column 0 can point to different cells in different sections. The [pinned-corner check](../assets/usage-demo/tests/plugin-checks.spec.ts) updates `rowPinStart` × `colPinStart` and verifies the other cells at overlapping coordinates.
+
+## Invalidate derived data at the source
+
+Identify which row and column stores supply the calculation. A direct `setDataAt` update followed by a provider notification can bypass `afteredit`. The public `updateColumns` path can bypass `aftercolumnsset`. If a cache depends on row values, visible membership or column parsing, subscribe to the relevant store changes and dispose those subscriptions on removal. Read the installed observable API before adding a watcher.
+
+The [summary plugin](../assets/usage-demo/src/plugin-checks/provider-cache.ts) reads the visible row indexes from `items`, resolves them against `source`, and caches the result until row or column data changes. Its browser check verifies both programmatic updates without relying on edit or column-set events.

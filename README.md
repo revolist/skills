@@ -2,21 +2,41 @@
 
 Build, debug and upgrade [RevoGrid](https://rv-grid.com/) applications with a coding agent. The skills work from local declarations and can use [RevoGrid MCP](https://rv-grid.com/guide/mcp) for versioned examples, migration notes and static checks.
 
-## Install
+## Install skills and MCP
+
+From the consuming project, run this with Node 22.20+.
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup
+```
+
+Setup installs all three skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code --agent cursor --agent github-copilot --agent gemini-cli --agent opencode --agent codex
+```
+
+| Client | Setup target | Scope |
+| --- | --- | --- |
+| Claude Code | `claude-code` | Project or user |
+| Codex | `codex` | Project or user |
+| Cursor | `cursor` | Project or user |
+| GitHub Copilot CLI and VS Code | `github-copilot` | Project or user |
+| Gemini CLI | `gemini-cli` | Project or user |
+| OpenCode | `opencode` | Project or user |
+| Windsurf, Cline and Antigravity | `windsurf`, `cline`, `antigravity` | User with `--global` |
+
+Use `vscode` or `github-copilot-cli` to configure just that Copilot client. Use `--global` for user-level setup. Existing RevoGrid connections are preserved, including ones configured with credentials. The public endpoint needs no token. For licensed access, follow the [Pro MCP setup](https://pro.rv-grid.com/guides/ai-mcp/). Reopen the agent after installing and approve the project or server if your client asks.
+
+### Install only the skills
+
+Use `--skills-only` with the RevoGrid setup command, or run the standard installer.
 
 ```sh
 npx skills add revolist/skills
 ```
 
-Run this from the consuming project and select your agent and installation scope. Use explicit targets on machines with several agents or in CI. For example, install all three skills into the current project for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode.
-
-```sh
-npx skills add revolist/skills --skill '*' --agent claude-code codex cursor github-copilot gemini-cli opencode --yes
-```
-
-Windsurf, Cline, Roo Code, Amp, Antigravity and other clients use the same skills. Find their IDs and install paths in the [installer's supported agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Use `--agent '*'` to target all supported clients, `--global` for user-level installation where supported, or `--skill revogrid` to install only Core.
-
-For manual installation, copy the complete skill folder from `skills/` into your client's skill directory so its relative references and scripts resolve. For a client without automatic discovery, give it the path to the skill's `SKILL.md` and access to the rest of that folder. Each skill works independently. RevoGrid MCP is optional, and Node 22.18+ is only needed to run the bundled inspector or the local test suite.
+Use `--skill revogrid` to install only Core or `--agent '*'` to target all clients supported by the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). For manual installation, copy the complete skill folder so its references and scripts remain available. A client without discovery can read the skill by path. Each skill works independently using installed types and docs.
 
 | Skill | Try asking |
 | --- | --- |
@@ -46,6 +66,6 @@ Source matching is heuristic. Dynamic imports, custom themes, aliases and uninst
 
 ## Verify
 
-Run `npm test` with Node 22.18+ from a clone. No dependency installation or model credentials are required. The [evaluation guide](evals/README.md) covers testing an agent's generated handlers and scoring 30 structured prompts.
+From a clone, run `npm ci` and `npm test` with Node 22.20+. Tests use temporary project files and require no model credentials. The [evaluation guide](evals/README.md) covers testing an agent's generated handlers and scoring 30 structured prompts.
 
 [Core docs](https://rv-grid.com/llms.txt) · [Pro references](https://pro.rv-grid.com/llms-skill.txt) · [Migration guides](https://rv-grid.com/guide/migration)

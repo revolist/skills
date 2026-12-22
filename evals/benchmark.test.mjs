@@ -12,6 +12,21 @@ test('unique scenarios reject missing fields and incorrect editions', () => {
     'requiresPro',
   ]);
 });
+test('paste scenarios reject treating committed models as pre-edit snapshots', () => {
+  const pasteCases = cases.filter(({ id }) => id.endsWith('-paste'));
+  assert.ok(pasteCases.length);
+  for (const { answer } of pasteCases) {
+    const mistakenAnswer = {
+      ...answer,
+      modelsAreSnapshots: true,
+      snapshotEvent: 'afteredit',
+    };
+    assert.deepEqual(grade(answer, mistakenAnswer), [
+      'modelsAreSnapshots',
+      'snapshotEvent',
+    ]);
+  }
+});
 test('runner scores an independent partial response and fails incomplete runs', () => {
   const adapter =
     "const q=JSON.parse(require('node:fs').readFileSync(0,'utf8')); if(q.mode!=='baseline'||q.answer)process.exit(2); console.log(JSON.stringify({binding:'onAfteredit'}))";
