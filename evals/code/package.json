@@ -1,0 +1,20 @@
+{
+  "name": "revogrid-code-eval",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "test": "node run.mjs --self-test",
+    "evaluate": "node run.mjs"
+  },
+  "dependencies": {
+    "@revolist/revogrid": "4.35.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}

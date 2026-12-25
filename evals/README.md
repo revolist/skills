@@ -41,3 +41,7 @@ npm run --silent eval -- skills-mcp node /path/to/adapter.mjs
 ```
 
 Each run makes 30 adapter calls with a two-minute timeout per call. The JSON lines report missing or incorrect fields, adapter errors and the final pass count. A failed check exits nonzero. Exact answers measure API recall, package choice and migration decisions. Use the behavioral task to verify generated handlers, and exercise the real application to verify framework integration.
+
+## Evaluate actual generated TypeScript modules
+
+See [the opt-in code artifact evaluator](code/README.md) for a reviewed-code workflow with strict TypeScript checks, a production build and actual mounted-grid browser assertions. It supplements the 30 recall cases and synthetic cancellation checker with deterministic positive and negative controls; it never calls a model by itself.
