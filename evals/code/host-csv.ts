@@ -29,6 +29,10 @@ grid.addEventListener('beforeexport', (event) => {
 });
 document.querySelector('#export')!.addEventListener('click', async () => {
   result.textContent = '';
-  const text = await exportOrders(grid);
-  result.textContent = text ?? 'NULL';
+  delete result.dataset.returnType;
+  const text: string | null = await exportOrders(grid);
+  if (text !== null && typeof text !== 'string')
+    throw new Error('Export must return a string or null');
+  result.textContent = text ?? '';
+  result.dataset.returnType = text === null ? 'null' : 'string';
 });

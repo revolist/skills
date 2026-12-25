@@ -91,7 +91,7 @@ export async function checkEditing(page) {
   assert.deepEqual(await patches(page), [
     { id: 'A-30', changes: { quantity: 0 } },
   ]);
-  for (const val of ['-1', '', 'abc']) {
+  for (const val of ['-1', '', 'abc', 'Infinity']) {
     await edit('A-30', val);
     await assertQuantities(
       { 'A-30': 0, 'B-10': 22, 'C-20': 33 },
@@ -255,7 +255,12 @@ export async function checkCsv(page) {
   await page.getByRole('checkbox', { name: 'Cancel export' }).check();
   await page.locator('#export').click();
   await until(
-    async () => (await page.locator('#result').textContent()) === 'NULL',
+    async () => !!(await page.locator('#result').getAttribute('data-return-type')),
+    'Canceled export did not finish',
+  );
+  assert.equal(
+    await page.locator('#result').getAttribute('data-return-type'),
+    'null',
     'Canceled export must return null',
   );
   assert.equal(

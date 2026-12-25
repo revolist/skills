@@ -224,6 +224,30 @@ if (args.length === 1 && args[0] === '--self-test') {
       "id: '0'",
     ],
     [
+      'editing',
+      edit.replace('Number.isFinite(number) && number >= 0', 'number >= 0'),
+      'accepts-infinite-quantity',
+      'browser',
+      'Unexpected quantity on A-30 after rejected Infinity',
+    ],
+    [
+      'csv',
+      csv.replace('Promise<string | null>', 'Promise<string | undefined>')
+        .replace('return plugin.exportString({', 'return (await plugin.exportString({')
+        .replace('  });', '  })) ?? undefined;'),
+      'undefined-instead-of-null',
+      'typecheck',
+      "Type 'string | undefined' is not assignable to type 'string | null'",
+    ],
+    [
+      'csv',
+      csv.replace('return plugin.exportString({', 'return (await plugin.exportString({')
+        .replace('  });', '  })) ?? "NULL";'),
+      'string-instead-of-null',
+      'browser',
+      'Canceled export must return null',
+    ],
+    [
       'csv',
       'export async function exportOrders(grid: HTMLRevoGridElement): Promise<string> { return (await grid.getVisibleSource()).map(row => [row.id, row.notes, row.quantity].join(",")).join("\\n"); }',
       'broken-csv',
