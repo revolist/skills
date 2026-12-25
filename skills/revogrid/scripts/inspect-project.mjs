@@ -50,6 +50,9 @@ const wrappers = {
   svelte: '@revolist/svelte-datagrid',
 };
 const core = '@revolist/revogrid';
+const revolistName = /^@revolist\/[a-z0-9-]+$/;
+const productName =
+  /^@revolist\/(?:revogrid-(?:pro|enterprise|essential|collaborative-editing)|rv-pro-trial|(?:pivot|gantt|scheduler|kanban|charts)(?:-trial)?)$/;
 const packages = {};
 const warnings = [];
 function installed(dir, name) {
@@ -67,17 +70,27 @@ function version(value) {
     ? value
     : null;
 }
+function declaredAlias(value) {
+  if (typeof value !== 'string') return;
+  const match = /^npm:(@revolist\/[a-z0-9-]+)(?:@(.+))?$/.exec(value);
+  if (match) return { name: match[1], range: version(match[2]) };
+}
 for (const name of Object.keys(deps).sort()) {
-  if (
-    !/^@revolist\/[a-z0-9-]+$/.test(name) &&
-    !Object.values(frameworks).includes(name)
-  )
+  const alias = declaredAlias(deps[name]);
+  if (!revolistName.test(name) && !Object.values(frameworks).includes(name))
     continue;
   const dep = installed(root, name);
+  const installedName = revolistName.test(dep?.pkg.name)
+    ? dep.pkg.name
+    : undefined;
   packages[name] = {
-    declared: version(deps[name]),
+    declared: alias ? alias.range : version(deps[name]),
     installed: version(dep?.pkg.version),
+    ...(alias && { alias: alias.name }),
+    ...(installedName && { installedName }),
   };
+  if (alias && dep && installedName !== alias.name)
+    warnings.push('package alias mismatch ' + name);
   const { declared, installed: actual } = packages[name];
   if (actual && /^\d+\.\d+\.\d+$/.test(declared) && declared !== actual)
     warnings.push('version mismatch ' + name);
@@ -206,8 +219,8 @@ console.log(
           : [],
       packageManager: manager,
       productPackages: Object.keys(packages).filter((name) =>
-        /^@revolist\/(?:revogrid-(?:pro|enterprise|essential)|pivot|gantt|scheduler|kanban|charts|revogrid-collaborative-editing)$/.test(
-          name,
+        [name, packages[name].alias, packages[name].installedName].some(
+          (candidate) => productName.test(candidate),
         ),
       ),
       packages,

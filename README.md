@@ -60,9 +60,9 @@ From a clone of this repository, or with the path adjusted to the installed Core
 node skills/revogrid/scripts/inspect-project.mjs path/to/app
 ```
 
-Point to one package containing `package.json`. The inspector reports declared and installed versions, wrapper-resolved Core versions, framework hints, configuration and test script names, and likely grid files. It reads local files without loading app modules, making network requests or changing the app.
+Point to one package containing `package.json`. The inspector reports declared and installed versions, wrapper-resolved Core versions, direct Trial packages and npm alias targets (alongside installed package identities), framework hints, configuration and test script names, and likely grid files. It reads local files without loading app modules, making network requests or changing the app.
 
-Source matching is heuristic. Dynamic imports, custom themes, aliases and uninstalled packages may require manual checks. Nested packages are skipped. The scanner limits source reads to 512,000 bytes per file, roughly 32 MiB overall and 10,000 entries. Check the warnings and use the package manager to verify peer ranges. The report includes relative paths and identifiers. Review before sharing.
+An import name such as `@revolist/revogrid-pro` may resolve to the Trial through an npm alias. Check the `alias` and `installedName` fields before choosing the edition; package presence never establishes license entitlement. Source matching is heuristic. Dynamic imports, custom themes, aliases and uninstalled packages may require manual checks. Nested packages are skipped. The scanner limits source reads to 512,000 bytes per file, roughly 32 MiB overall and 10,000 entries. Check the warnings and use the package manager to verify peer ranges. The report includes relative paths and identifiers. Review before sharing.
 
 ## Verify
 

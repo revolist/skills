@@ -106,3 +106,61 @@ test('reports ambiguous hosts without choosing one', (t) => {
   const { run } = fixture(t, { dependencies: { react: '^18', vue: '^3' } });
   assert.deepEqual(run().frameworks, ['react', 'vue']);
 });
+
+
+test('reports direct trials and official npm aliases without treating them as licensed installs', (t) => {
+  const pro = '@revolist/revogrid-pro';
+  const trial = '@revolist/rv-pro-trial';
+  const pivot = '@revolist/pivot-trial';
+  const scheduler = '@revolist/scheduler';
+  const { put, run } = fixture(t, {
+    dependencies: {
+      [pro]: `npm:${trial}@4.13.4`,
+      [trial]: '4.13.4',
+      [pivot]: '4.13.4',
+      [scheduler]: 'npm:@revolist/scheduler-trial@^4.13.0',
+      '@revolist/revogrid': '4.35.0',
+      '@revolist/charts': 'npm:@revolist/charts-trial@https://PRIVATE/registry',
+    },
+  });
+  put(`node_modules/${pro}/package.json`, {
+    name: trial,
+    version: '4.13.4',
+    dependencies: { '@revolist/revogrid': '^4.34.0' },
+  });
+  put(`node_modules/${trial}/package.json`, { name: trial, version: '4.13.4' });
+  put(`node_modules/${pivot}/package.json`, { name: pivot, version: '4.13.4' });
+  put('node_modules/@revolist/revogrid/package.json', {
+    name: '@revolist/revogrid', version: '4.35.0',
+  });
+  const result = run();
+  assert.deepEqual(result.productPackages, [
+    '@revolist/charts', pivot, pro, trial, scheduler,
+  ]);
+  assert.deepEqual(result.packages[pro], {
+    declared: '4.13.4',
+    installed: '4.13.4',
+    alias: trial,
+    installedName: trial,
+    core: '4.35.0',
+    requiresCore: '^4.34.0',
+  });
+  assert.equal(result.packages[pivot].installedName, pivot);
+  assert.equal(result.packages[trial].installedName, trial);
+  assert.equal(result.packages[scheduler].alias, '@revolist/scheduler-trial');
+  assert.equal(result.packages[scheduler].declared, '^4.13.0');
+  assert.equal(result.packages[scheduler].installed, null);
+  assert.ok(result.warnings.includes('unresolved ' + scheduler));
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE/);
+});
+
+test('warns when a trial alias resolves to a different package or pinned version', (t) => {
+  const pro = '@revolist/revogrid-pro';
+  const { put, run } = fixture(t, {
+    dependencies: { [pro]: 'npm:@revolist/rv-pro-trial@4.13.4' },
+  });
+  put(`node_modules/${pro}/package.json`, { name: pro, version: '4.13.3' });
+  const result = run();
+  assert.ok(result.warnings.includes('package alias mismatch ' + pro));
+  assert.ok(result.warnings.includes('version mismatch ' + pro));
+});

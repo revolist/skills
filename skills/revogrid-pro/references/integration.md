@@ -4,7 +4,7 @@
 
 Find the owner of the existing `plugins` array. Add the exported constructor once and keep required dependencies in the documented order. Preserve existing settings and styles. Bind object options through the framework, avoiding serialized HTML strings. Avoid recreating plugin constructors or configuration every render.
 
-For an imperative call, wait until the grid is initialized, get instances with `await grid.getPlugins()` and narrow to the actual imported class. If missing, inspect registration, duplicate Core resolutions, initialization order and conditional mounting.
+For an imperative call, wait until the grid is initialized, get the typed instance with `await grid.getPlugin(ImportedPluginClass)`; check for `undefined`. Only inspect the entire `await grid.getPlugins()` list when diagnosing registration, or when the installed Core predates `getPlugin`. If missing, inspect registration, duplicate Core resolutions, initialization order and conditional mounting.
 
 ## Worked cases
 
