@@ -20,7 +20,10 @@ function read(path, max = 512000) {
 }
 function manifest(dir) {
   try {
-    return JSON.parse(read(join(dir, 'package.json')));
+    const parsed = JSON.parse(read(join(dir, 'package.json')));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? parsed
+      : null;
   } catch {
     return null;
   }
@@ -36,6 +39,7 @@ const deps = {
   ...app.peerDependencies,
   ...app.devDependencies,
   ...app.dependencies,
+  ...app.optionalDependencies,
 };
 const frameworks = {
   react: 'react',
@@ -50,6 +54,10 @@ const wrappers = {
   svelte: '@revolist/svelte-datagrid',
 };
 const core = '@revolist/revogrid';
+// Only bare package names: never allow dependency keys to become paths.
+const npmName = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/;
+const isPackageName = (name) =>
+  typeof name === 'string' && npmName.test(name) && !/\s/.test(name);
 const revolistName = /^@revolist\/[a-z0-9-]+$/;
 const productName =
   /^@revolist\/(?:revogrid-(?:pro|enterprise|essential|collaborative-editing)|rv-pro-trial|(?:pivot|gantt|scheduler|kanban|charts)(?:-trial)?)$/;
@@ -57,7 +65,7 @@ const packages = {};
 const warnings = [];
 function installed(dir, name) {
   for (const base of createRequire(join(dir, 'package.json')).resolve.paths(
-    name,
+    '__revogrid_inspector_lookup__',
   ) || []) {
     const location = join(base, name);
     const pkg = manifest(location);
@@ -77,24 +85,36 @@ function declaredAlias(value) {
 }
 for (const name of Object.keys(deps).sort()) {
   const alias = declaredAlias(deps[name]);
-  if (!revolistName.test(name) && !Object.values(frameworks).includes(name))
-    continue;
+  if (!isPackageName(name)) continue;
+  if (
+    !revolistName.test(name) &&
+    !Object.values(frameworks).includes(name) &&
+    !alias
+  ) continue;
   const dep = installed(root, name);
-  const installedName = revolistName.test(dep?.pkg.name)
+  const installedName = isPackageName(dep?.pkg.name)
     ? dep.pkg.name
     : undefined;
   packages[name] = {
     declared: alias ? alias.range : version(deps[name]),
     installed: version(dep?.pkg.version),
     ...(alias && { alias: alias.name }),
+    ...(Object.hasOwn(app.optionalDependencies ?? {}, name) && {
+      optional: true,
+    }),
     ...(installedName && { installedName }),
   };
   if (alias && dep && installedName !== alias.name)
     warnings.push('package alias mismatch ' + name);
+  if (!alias && installedName && installedName !== name)
+    warnings.push('package identity mismatch ' + name);
   const { declared, installed: actual } = packages[name];
   if (actual && /^\d+\.\d+\.\d+$/.test(declared) && declared !== actual)
     warnings.push('version mismatch ' + name);
-  if (!dep) warnings.push('unresolved ' + name);
+  if (!dep)
+    warnings.push(
+      (packages[name].optional ? 'optional dependency not installed ' : 'unresolved ') + name,
+    );
   if (
     dep &&
     name !== core &&
@@ -115,19 +135,26 @@ for (const name of Object.keys(deps).sort()) {
     if (!resolved) warnings.push('unresolved Core for ' + name);
   }
 }
+const hasPackage = (target) => Object.entries(packages).some(
+  ([name, info]) => [name, info.alias, info.installedName].includes(target),
+);
 const versions = [
   ...new Set(
     [
-      packages[core]?.installed,
+      ...Object.entries(packages)
+        .filter(([name, info]) => (info.installedName ?? info.alias ?? name) === core)
+        .map(([, info]) => info.installed),
       ...Object.values(packages).map((p) => p.core),
     ].filter(Boolean),
   ),
 ];
 if (versions.length > 1) warnings.push('multiple Core versions');
 const detected = Object.keys(frameworks).filter(
-  (f) => packages[frameworks[f]] || packages[wrappers[f]],
+  (f) => hasPackage(frameworks[f]) || hasPackage(wrappers[f]),
 );
-let manager = app.packageManager?.split('@')[0];
+let manager = typeof app.packageManager === 'string'
+  ? app.packageManager.split('@')[0]
+  : null;
 if (!['npm', 'pnpm', 'yarn', 'bun'].includes(manager)) manager = null;
 for (let dir = root; !manager; dir = dirname(dir)) {
   manager =
@@ -139,6 +166,21 @@ for (let dir = root; !manager; dir = dirname(dir)) {
       ['bun.lockb', 'bun'],
     ].find(([file]) => existsSync(join(dir, file)))?.[1] || null;
   if (dir === dirname(dir)) break;
+}
+const aliases = new Set(
+  Object.entries(packages)
+    .filter(([, info]) => info.alias && (
+      info.alias === core || productName.test(info.alias) ||
+      Object.values(wrappers).includes(info.alias)
+    ))
+    .map(([name]) => name),
+);
+function mentionsAlias(code) {
+  if (!aliases.size) return false;
+  for (const [, name] of code.matchAll(/['"]((?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*)(?=['"/])/g)) {
+    if (aliases.has(name)) return true;
+  }
+  return false;
 }
 const files = [];
 const skip = new Set([
@@ -183,7 +225,7 @@ function scan(dir) {
     if (
       !/@revolist\/(?:revogrid|[a-z0-9]+-datagrid)|<revo-grid\b|<(?:RevoGrid|VGrid)\b/.test(
         code,
-      )
+      ) && !mentionsAlias(code)
     )
       continue;
     files.push({
@@ -214,7 +256,7 @@ console.log(
     {
       frameworks: detected.length
         ? detected
-        : packages[core] || files.length
+        : hasPackage(core) || files.length
           ? ['vanilla']
           : [],
       packageManager: manager,

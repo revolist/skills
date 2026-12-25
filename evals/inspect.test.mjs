@@ -164,3 +164,58 @@ test('warns when a trial alias resolves to a different package or pinned version
   assert.ok(result.warnings.includes('package alias mismatch ' + pro));
   assert.ok(result.warnings.includes('version mismatch ' + pro));
 });
+
+test('handles custom aliases, optional dependencies and unsafe manifest keys', (t) => {
+  const trial = '@revolist/rv-pro-trial';
+  const { put, run } = fixture(t, {
+    packageManager: 123,
+    dependencies: {
+      'grid-pro': `npm:${trial}@4.13.4`,
+      '@company/grid': 'npm:@revolist/pivot-trial@4.13.4',
+      '../private': `npm:${trial}@4.13.4`,
+      '@company/../private': `npm:${trial}@4.13.4`,
+      '@revolist/pivot': '4.13.1',
+    },
+    optionalDependencies: {
+      '@revolist/pivot': '4.13.4',
+      '@revolist/gantt-trial': '4.13.4',
+    },
+  });
+  put('node_modules/grid-pro/package.json', { name: trial, version: '4.13.4' });
+  put('node_modules/@company/grid/package.json', { name: '@revolist/pivot-trial', version: '4.13.4' });
+  put('node_modules/@revolist/pivot/package.json', { name: '@revolist/pivot-trial', version: '4.13.4' });
+  put('src/Chart.ts', "import { PivotPlugin } from '@company/grid';");
+  const result = run();
+  assert.deepEqual(result.files.map(file => file.path), ['src/Chart.ts']);
+  assert.deepEqual(result.productPackages, [
+    '@company/grid', '@revolist/gantt-trial', '@revolist/pivot', 'grid-pro',
+  ]);
+  assert.equal(result.packages['grid-pro'].installedName, trial);
+  assert.equal(result.packages['@company/grid'].alias, '@revolist/pivot-trial');
+  assert.equal(result.packages['@revolist/pivot'].optional, true);
+  assert.equal(result.packages['@revolist/pivot'].declared, '4.13.4');
+  assert.ok(result.warnings.includes('package identity mismatch @revolist/pivot'));
+  assert.equal(result.packages['@revolist/gantt-trial'].installed, null);
+  assert.ok(result.warnings.includes('optional dependency not installed @revolist/gantt-trial'));
+  assert.doesNotMatch(JSON.stringify(result), /private/);
+});
+
+
+test('resolves aliases for Core and wrappers through workspace symlinks', (t) => {
+  const { root, put, run } = fixture(t, {
+    dependencies: {
+      grid: 'npm:@revolist/revogrid@4.35.0',
+      'grid-react': 'npm:@revolist/react-datagrid@4.35.0',
+    },
+  });
+  put('packages/core/package.json', { name: '@revolist/revogrid', version: '4.35.0' });
+  put('packages/wrapper/package.json', { name: '@revolist/react-datagrid', version: '4.35.0' });
+  mkdirSync(join(root, 'node_modules'));
+  symlinkSync(join(root, 'packages/core'), join(root, 'node_modules/grid'));
+  symlinkSync(join(root, 'packages/wrapper'), join(root, 'node_modules/grid-react'));
+  put('src/Grid.tsx', "import { RevoGrid } from 'grid-react';");
+  const result = run();
+  assert.deepEqual(result.frameworks, ['react']);
+  assert.deepEqual(result.coreVersions, ['4.35.0']);
+  assert.deepEqual(result.files.map(file => file.path), ['src/Grid.tsx']);
+});
