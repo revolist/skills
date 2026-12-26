@@ -13,6 +13,7 @@ for (const { id, prompt, answer } of cases) {
   const schema = Object.fromEntries(
     Object.entries(answer).map(([k, v]) => [k, typeof v]),
   );
+  const started = performance.now();
   const result = spawnSync(adapter, args, {
     input: JSON.stringify({ mode, prompt, schema }),
     encoding: 'utf8',
@@ -31,7 +32,15 @@ for (const { id, prompt, answer } of cases) {
     }
   }
   if (!failed.length) passed++;
-  console.log(JSON.stringify({ id, mode, failed, error }));
+  console.log(
+    JSON.stringify({
+      id,
+      mode,
+      failed,
+      error,
+      elapsedMs: Math.round(performance.now() - started),
+    }),
+  );
 }
 console.log(JSON.stringify({ mode, passed, total: cases.length }));
 if (passed !== cases.length) process.exitCode = 1;

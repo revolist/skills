@@ -21,7 +21,9 @@ function validateRange(event: CustomEvent<HTMLRevoGridElementEventMap['beforeran
 
 ## Persist edits and capture previous values
 
-Narrow `afteredit` detail with `'models' in detail`. For ranges, `data` holds the changed values. Pair each row patch with `models[Number(index)]` to resolve its business ID and handle missing models explicitly. In the single branch use `model`, `prop` and `val`.
+Narrow `afteredit` detail with `'models' in detail`. Both variants can contain `data`, so checking for that key can misclassify a single edit and drop it. For ranges, `data` holds the changed values. Pair each row patch with `models[Number(index)]` to resolve its business ID and handle missing models explicitly. In the single branch use `model`, `prop` and `val`.
+
+Validation and persistence have different scopes. If only a quantity is numeric, leave a notes edit untouched during validation. Still publish the notes change when the host saves each edited row. For mixed-column paste validate the complete batch first, normalize only the validated values in the proposed patches, then persist all accepted fields once per row. Do not return early from the commit handler just because the validated field is absent. Test an unvalidated text field alone as well as a mixed paste.
 
 The models are live references. Core 4.35.0 updates them before emitting `afteredit`. For undo or audit, copy the previous values synchronously in `beforeedit` or `beforerangeedit`, indexed by business ID and column prop. Publish the change only after confirmation through `afteredit`. Discard drafts for canceled or superseded edits.
 

@@ -183,7 +183,19 @@ const args = process.argv.slice(2);
 if (args.length === 1 && args[0] === '--self-test') {
   const edit = await readFile(resolve(root, 'references/editing.ts'), 'utf8');
   const csv = await readFile(resolve(root, 'references/csv.ts'), 'utf8');
+  const guide = await readFile(
+    resolve(root, '../../skills/revogrid/references/csv.md'),
+    'utf8',
+  );
+  const snippet = guide.split('```ts\n')[1]?.split('```')[0];
+  assert.ok(snippet, 'Missing CSV example in the Core skill');
   const controls = [
+    [
+      'csv',
+      snippet + '\nexport { readCsv as exportOrders };',
+      'published-csv-example',
+      'complete',
+    ],
     ['editing', edit, 'reference', 'complete'],
     ['csv', csv, 'reference', 'complete'],
     [
