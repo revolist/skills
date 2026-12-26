@@ -10,7 +10,7 @@ From the consuming project, run this with Node 22.20+.
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all three skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
+Setup installs all four skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
 
 ```sh
 npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code --agent cursor --agent github-copilot --agent gemini-cli --agent opencode --agent codex
@@ -26,7 +26,7 @@ npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code --
 | OpenCode | `opencode` | Project or user |
 | Windsurf, Cline and Antigravity | `windsurf`, `cline`, `antigravity` | User with `--global` |
 
-Use `vscode` or `github-copilot-cli` to configure just that Copilot client. Use `--global` for user-level setup. Existing RevoGrid connections are preserved, including ones configured with credentials. The public endpoint needs no token. For licensed access, follow the [Pro MCP setup](https://pro.rv-grid.com/guides/ai-mcp/). Reopen the agent after installing and approve the project or server if your client asks.
+Use `vscode` or `github-copilot-cli` to configure just that Copilot client. Use `--global` for user-level setup. Existing RevoGrid connections are preserved, including ones configured with credentials. Setup refreshes the installed RevoGrid skill folders; back up local modifications to those skills before rerunning. The public endpoint needs no token. For licensed access, follow the [Pro MCP setup](https://pro.rv-grid.com/guides/ai-mcp/). Reopen the agent after installing and approve the project or server if your client asks.
 
 ### Install only the skills
 
@@ -43,6 +43,7 @@ Use `--skill revogrid` to install only Core or `--agent '*'` to target all clien
 | [revogrid](skills/revogrid/SKILL.md) | Add quantity validation to my React grid. Accept zero and reject negative quantities on edit and paste. Keep it Core only. |
 | [revogrid-pro](skills/revogrid-pro/SKILL.md) | Check which package provides Pivot and preserve my existing plugins when adding it. |
 | [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
+| [revogrid-design](skills/revogrid-design/SKILL.md) | Review my order grid at narrow widths and in dark mode. Keep keyboard editing fast and reuse our Revo UI toolbar. |
 
 Name the skill in your request if the agent does not pick it automatically. For example, use `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill. Pro packages retain their own license requirements.
 
@@ -60,9 +61,9 @@ From a clone of this repository, or with the path adjusted to the installed Core
 node skills/revogrid/scripts/inspect-project.mjs path/to/app
 ```
 
-Point to one package containing `package.json`. The inspector reports declared and installed versions, wrapper-resolved Core versions, framework hints, configuration and test script names, and likely grid files. It reads local files without loading app modules, making network requests or changing the app.
+Point to one package containing `package.json`. The inspector reports declared and installed versions, wrapper-resolved Core versions, direct Trial packages and npm alias targets (including custom alias names), installed package identities and optional dependency availability, framework hints, configuration and test script names, and likely grid files. It reads local files without loading app modules, making network requests or changing the app.
 
-Source matching is heuristic. Dynamic imports, custom themes, aliases and uninstalled packages may require manual checks. Nested packages are skipped. The scanner limits source reads to 512,000 bytes per file, roughly 32 MiB overall and 10,000 entries. Check the warnings and use the package manager to verify peer ranges. The report includes relative paths and identifiers. Review before sharing.
+An import name such as `@revolist/revogrid-pro` may resolve to the Trial through an npm alias. Check the `alias` and `installedName` fields before choosing the edition; package presence never establishes license entitlement. Source matching is heuristic. Dynamic imports, custom themes, aliases and uninstalled packages may require manual checks. Nested packages are skipped. The scanner limits source reads to 512,000 bytes per file, roughly 32 MiB overall and 10,000 entries. Check the warnings and use the package manager to verify peer ranges. The report includes relative paths and identifiers. Review before sharing.
 
 ## Verify
 

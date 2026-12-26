@@ -7,7 +7,7 @@ description: Build, extend or debug RevoGrid Core applications with React, Vue, 
 
 ## Identify the application
 
-When you have a shell with Node 22.18+, run `node "<this skill directory>/scripts/inspect-project.mjs" "<app directory>"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.
+When you have a shell with Node 22.18+, run `node "<this skill directory>/scripts/inspect-project.mjs" "<app directory>"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. Check `alias` and `installedName` for product packages; a paid import name can resolve to a Trial artifact. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.
 
 Keep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.
 

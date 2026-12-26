@@ -70,3 +70,7 @@ node evals/first-grid/run.mjs /path/to/skills/Inventory.tsx
 Run sequentially with port 4198 free. Set CHROMIUM_PATH to use a local Chromium executable. The control checks the harness and does not count as a model attempt. Resolve control failures before grading. The final JSON on stdout records strict TypeScript, production build and Chromium stages. Diagnostics go to stderr. A failed stage stops the run and returns nonzero.
 
 The browser checks a virtual row, accepted and rejected edits, Escape, mixed and valid synthetic paste, commit counts and prop identity after a parent render. Inspect the result separately for hardcoded values or unsupported APIs. Report first-pass successes over all attempts per mode and the failure stage. Record generation plus verification time for the five-minute target. Verification time alone measures the harness. This case covers React Core only. It cannot establish native clipboard support, other framework parity or Pro behavior.
+
+## Evaluate actual generated TypeScript modules
+
+See [the opt-in code artifact evaluator](code/README.md) for a reviewed-code workflow with strict TypeScript checks, a production build and actual mounted-grid browser assertions. It supplements the 30 recall cases and synthetic cancellation checker with deterministic positive and negative controls; it never calls a model by itself.

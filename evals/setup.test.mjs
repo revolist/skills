@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -7,7 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { agents } from 'add-mcp';
 import { configureMcp } from '../scripts/setup-mcp.mjs';
@@ -152,4 +154,54 @@ test('writes user-level configurations for Windsurf, Cline and Antigravity', asy
       assert.equal((await configureMcp(id, opts)).status, 'existing');
     });
   }
+});
+
+
+test('installer copies complete skills into a fresh consuming project', (t) => {
+  const scratch = project(t);
+  const cwd = join(scratch, 'app');
+  const home = join(scratch, 'home');
+  mkdirSync(cwd);
+  mkdirSync(home);
+  const manifest = JSON.stringify({ private: true, dependencies: {} });
+  writeFileSync(join(cwd, 'package.json'), manifest);
+  const repo = resolve('.');
+  const args = [join(repo, 'scripts/setup.mjs'), '--source', repo, '--agent', 'codex'];
+  const env = {
+    ...process.env,
+    HOME: home,
+    USERPROFILE: home,
+    CODEX_HOME: join(home, '.codex'),
+    XDG_CONFIG_HOME: join(home, '.config'),
+  };
+  // Use the local checkout as the source, without fetching a repository or model.
+  execFileSync(process.execPath, [...args, '--skills-only'], { cwd, env });
+  const installed = join(cwd, '.agents/skills');
+  for (const resource of [
+    'revogrid/SKILL.md',
+    'revogrid/scripts/inspect-project.mjs',
+    'revogrid/references/frameworks.md',
+    'revogrid/assets/plugin-demo/main.ts',
+    'revogrid-pro/SKILL.md',
+    'revogrid-pro/references/integration.md',
+    'revogrid-upgrade/SKILL.md',
+    'revogrid-upgrade/references/checklist.md',
+  ]) {
+    assert.equal(
+      readFileSync(join(installed, resource), 'utf8'),
+      readFileSync(join(repo, 'skills', resource), 'utf8'),
+    );
+  }
+  assert.equal(existsSync(join(cwd, '.codex/config.toml')), false);
+  assert.equal(readFileSync(join(cwd, 'package.json'), 'utf8'), manifest);
+  const report = JSON.parse(execFileSync(process.execPath, [
+    join(installed, 'revogrid/scripts/inspect-project.mjs'), cwd,
+  ], { encoding: 'utf8', env }));
+  assert.deepEqual(report.productPackages, []);
+  execFileSync(process.execPath, args, { cwd, env });
+  const config = readFileSync(join(cwd, '.codex/config.toml'), 'utf8');
+  assert.ok(config.includes(url));
+  execFileSync(process.execPath, args, { cwd, env });
+  assert.equal(readFileSync(join(cwd, '.codex/config.toml'), 'utf8'), config);
+  assert.equal(readFileSync(join(cwd, 'package.json'), 'utf8'), manifest);
 });

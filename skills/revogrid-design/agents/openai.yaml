@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Design"
+  short_description: "Design and review accessible, dense RevoGrid screens"
+  default_prompt: "Use $revogrid-design to review my RevoGrid screen and prioritize fixes by their impact on the main workflow."
