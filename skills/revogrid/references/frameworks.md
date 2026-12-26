@@ -23,6 +23,12 @@ grid.source = [{ id: 1, name: 'Ada' }]
 document.body.append(grid)
 ```
 
+## Compact viewports and clipboard
+
+In Core 4.35.0 setting a height on the parent or grid alone can leave a compact panel overflowing. Set both height and minimum height on the grid, for example `style={{ height: 240, minHeight: 0 }}` in React. A flex or grid ancestor may also need `min-height: 0`. Verify the computed height and reach the last row in a browser.
+
+Use `range` for range selection. The Core 4.35.0 clipboard option is `useClipboard` (enabled by default). Omit it when the defaults fit. An invented `clipboard` prop fails React type checking. Check the installed wrapper before passing options.
+
 ## SSR and hydration
 
 Render a deterministic shell on the server and during the first client render. Reserve a measurable grid area. Load the browser grid module after hydration when its wrapper, loader or plugins access browser globals. If the wrapper already registers RevoGrid, let it own registration. A direct Web Component integration can call `defineCustomElements()` through the browser entry point.
