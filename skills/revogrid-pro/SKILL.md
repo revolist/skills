@@ -1,9 +1,11 @@
 ---
 name: revogrid-pro
-description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including server-side grouping, Pivot, Gantt, Scheduler and Kanban. Use when choosing an edition or extending, testing or profiling a paid plugin configuration.
+description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including History, remote pagination, server-side grouping, Pivot, Gantt, Scheduler and Kanban. Use when choosing an edition or extending, testing or profiling a paid plugin configuration.
 ---
 
 # RevoGrid Pro integration
+
+For undo, redo or paged data, read [History and remote pagination](references/history-pagination.md) before choosing event handlers or loader signatures. With History, validate the native `beforegrideditresolve` patches. Pagination uses positional `loadData` arguments.
 
 1. Inspect the consuming package's manifest, installed declarations, lockfile, grid wrapper and existing plugin list. If the revogrid skill and Node 22.18+ are available, its project inspector can help. Record resolved Core, wrapper and product versions separately. Inspect npm aliases and installed package identities before claiming a licensed or Trial build. Package presence does not establish entitlement.
 2. When [MCP](https://pro.rv-grid.com/guides/ai-mcp/) exposes `resolve_feature_matrix`, check the requested feature, framework and version for `requiresPro`. Otherwise check the [Pro index](https://pro.rv-grid.com/llms-skill.txt) and package documentation for edition requirements. Verify the public entry point and supported versions against the relevant package. For Essential, verify the specific export in the curated entry. Preserve the user's edition constraint.

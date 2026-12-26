@@ -31,7 +31,7 @@ Check the named wrapper export before writing markup. In 4.35.0 Vue 3 uses `VGri
 - For custom plugins, read [plugin authoring](references/plugins.md) for class and function plugins, composition and cleanup.
 - For data, layout, selection or viewport changes, read [provider and state ownership](references/providers.md) and prefer the owning API to editing rendered grid DOM.
 - For loading, paging, sorting or filtering remote data, read [data loading](references/data-loading.md).
-- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.
+- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). When Pro History is active, check the revogrid-pro skill for EventManager interception before relying on Core cancellation. Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.
 - For saved layouts, filters or selection, read [state persistence](references/state-persistence.md). For browser coverage of edits, scrolling or lifecycle, read [interaction testing](references/interaction-testing.md).
 - For slow renders, memory growth, bundle size or Vite and Turbopack issues, use [performance measurements](references/performance.md).
 - For a regression, blank grid, stale values or focus loss, isolate the failing boundary with [diagnostics](references/diagnostics.md) and turn the reproduction into a browser test.
