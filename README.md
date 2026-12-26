@@ -1,51 +1,76 @@
 # RevoGrid Agent Skills
 
-Build, debug and upgrade [RevoGrid](https://rv-grid.com/) applications with a coding agent. The skills work from local declarations and can use [RevoGrid MCP](https://rv-grid.com/guide/mcp) for versioned examples, migration notes and static checks.
+**Build better data grids with the coding agent you already use.**
 
-## Install skills and MCP
+[RevoGrid](https://rv-grid.com/) · [Agent setup guides](docs/agents/README.md) · [MCP documentation](https://rv-grid.com/guide/mcp) · [Examples and evaluations](evals/README.md)
 
-From the consuming project, run this with Node 22.20+.
+Give your coding agent practical workflows for building, debugging, upgrading and designing RevoGrid applications. Skills provide reusable instructions, local examples and checks. The optional RevoGrid Model Context Protocol (MCP) server gives compatible agents access to versioned documentation and migration references.
+
+## Get started
+
+Run from the root of your consuming project with Node.js 22.20+:
 
 ```sh
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all four skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
+Setup installs all four skills by default and configures the public RevoGrid MCP server for detected agents that support combined project setup. Reopen your agent afterwards and approve the project or server if prompted.
+
+Prefer a specific agent? Choose its guide below. For example, install for Codex explicitly:
 
 ```sh
-npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code --agent cursor --agent github-copilot --agent gemini-cli --agent opencode --agent codex
+npx --yes --package=github:revolist/skills revogrid-setup --agent codex
 ```
 
-| Client | Setup target | Scope |
-| --- | --- | --- |
-| Claude Code | `claude-code` | Project or user |
-| Codex | `codex` | Project or user |
-| Cursor | `cursor` | Project or user |
-| GitHub Copilot CLI and VS Code | `github-copilot` | Project or user |
-| Gemini CLI | `gemini-cli` | Project or user |
-| OpenCode | `opencode` | Project or user |
-| Windsurf, Cline and Antigravity | `windsurf`, `cline`, `antigravity` | User with `--global` |
+You can repeat `--agent` for multiple clients. Add `--global` for user-level setup where supported.
 
-Use `vscode` or `github-copilot-cli` to configure just that Copilot client. Use `--global` for user-level setup. Existing RevoGrid connections are preserved, including ones configured with credentials. Setup refreshes the installed RevoGrid skill folders; back up local modifications to those skills before rerunning. The public endpoint needs no token. For licensed access, follow the [Pro MCP setup](https://pro.rv-grid.com/guides/ai-mcp/). Reopen the agent after installing and approve the project or server if your client asks.
+## Find your agent
 
-### Install only the skills
+| Coding agent | Setup target | Combined installer scope |
+|---|---|---|
+| [OpenAI Codex](docs/agents/codex.md) | `codex` | Project or user |
+| [Claude Code](docs/agents/claude-code.md) | `claude-code` | Project or user |
+| [Cursor](docs/agents/cursor.md) | `cursor` | Project or user |
+| [GitHub Copilot CLI and VS Code](docs/agents/github-copilot.md) | `github-copilot` | Project or user |
+| [Gemini CLI](docs/agents/gemini-cli.md) | `gemini-cli` | Project or user |
+| [OpenCode](docs/agents/opencode.md) | `opencode` | Project or user |
+| [Windsurf / Cascade](docs/agents/windsurf.md) | `windsurf` | User with --global |
+| [Cline](docs/agents/cline.md) | `cline` | User with --global |
+| [Google Antigravity](docs/agents/antigravity.md) | `antigravity` | User with --global |
+| [Other agents or manual setup](docs/agents/README.md#other-agents-and-restricted-environments) | Skills CLI or local folders | Depends on client |
 
-Use `--skills-only` with the RevoGrid setup command, or run the standard installer.
+Each guide includes installation, how to invoke skills, a concrete first prompt, MCP checks and fallback options.
+
+The installer supports these named integrations through pinned dependencies; clients and profile paths can change. Check the [agent guide](docs/agents/README.md#verify-the-setup) to verify activation, not just installation. For Windsurf, Cline and Antigravity, the current combined installer requires `--global`. To configure only one Copilot client, use `vscode` or `github-copilot-cli`.
+
+### Skills only (no MCP)
 
 ```sh
 npx skills add revolist/skills
 ```
 
-Use `--skill revogrid` to install only Core or `--agent '*'` to target all clients supported by the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). For manual installation, copy the complete skill folder so its references and scripts remain available. A client without discovery can read the skill by path. Each skill works independently using installed types and docs.
+The standard installer lets you choose the agent and scope. Use `--skill revogrid` to install only Core, or `--agent '*'` to target all [supported skills CLI clients](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). You can also use `--skills-only` with the RevoGrid setup command. For clients without native discovery, copy the complete skill folder and [reference it explicitly](docs/agents/README.md#other-agents-and-restricted-environments).
 
-| Skill | Try asking |
-| --- | --- |
-| [revogrid](skills/revogrid/SKILL.md) | Add quantity validation to my React grid. Accept zero and reject negative quantities on edit and paste. Keep it Core only. |
-| [revogrid-pro](skills/revogrid-pro/SKILL.md) | Check which package provides Pivot and preserve my existing plugins when adding it. |
-| [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
-| [revogrid-design](skills/revogrid-design/SKILL.md) | Review my order grid at narrow widths and in dark mode. Keep keyboard editing fast and reuse our Revo UI toolbar. |
+## Four skills, four workflows
 
-Name the skill in your request if the agent does not pick it automatically. For example, use `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill. Pro packages retain their own license requirements.
+| Skill | When to use it | Try asking your agent |
+|---|---|---|
+| [revogrid](skills/revogrid/SKILL.md) | Build and debug Core grids, plugins and data workflows. | Add quantity validation to my React grid. Accept zero and reject negatives on edit and paste. Keep it Core only. |
+| [revogrid-pro](skills/revogrid-pro/SKILL.md) | Integrate Pro/Trial features, identify packages and plugin boundaries. | Check which package provides Pivot and preserve my existing plugins when adding it. |
+| [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan safe migrations against the actual installed versions. | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
+| [revogrid-design](skills/revogrid-design/SKILL.md) | Improve real grid UI, keyboard UX and responsive design. | Review my order grid at narrow widths and in dark mode. Keep keyboard editing fast and reuse our Revo UI toolbar. |
+
+Use the skill name in your request if the agent does not discover it automatically, for example `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill.
+
+### Skills versus MCP
+
+| Skills | RevoGrid MCP |
+|---|---|
+| Local instructions and resources | Remote documentation tools for compatible clients |
+| Teach workflows, architecture and test strategies | Retrieve versioned examples, migration notes and static checks |
+| Work with installed declarations without MCP | Optional connection; public endpoint needs no token |
+
+Setup preserves existing matching RevoGrid MCP entries, including credentials; matching the URL does not verify connectivity. It reports name conflicts instead of replacing another server. Rerunning setup refreshes installed RevoGrid skill folders, so back up local modifications. Setup honors the skills CLI configuration and may update its lockfiles; review the resulting changes. For Pro and Enterprise documentation and current MCP guidance, see the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/). Installing skills or MCP does not install product packages or grant licensed features.
 
 ## Guides and examples
 
