@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { cases, grade } from './cases.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -42,4 +45,52 @@ test('runner scores an independent partial response and fails incomplete runs', 
     .map((line) => JSON.parse(line));
   assert.deepEqual(records.pop(), { mode: 'baseline', passed: 1, total: 30 });
   assert.ok(records.every((record) => !record.error));
+});
+
+test('paired reports detect offsetting regressions and reject unusable runs', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'grid-eval-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  function write(mode, index, mutate = () => {}) {
+    const rows = cases.map(({ id }, i) => ({
+      id,
+      mode,
+      failed: i === index ? ['field'] : [],
+      elapsedMs: mode === 'baseline' ? 100 : 75,
+    }));
+    mutate(rows);
+    rows.push({
+      mode,
+      total: cases.length,
+      passed: cases.length - Number(index >= 0),
+    });
+    writeFileSync(
+      join(dir, mode),
+      rows.map((row) => JSON.stringify(row)).join('\n'),
+    );
+  }
+  function compare() {
+    return spawnSync(
+      process.execPath,
+      ['evals/compare.mjs', join(dir, 'baseline'), join(dir, 'skills')],
+      { encoding: 'utf8' },
+    );
+  }
+  write('baseline', 0);
+  write('skills', 1);
+  const result = compare();
+  assert.equal(result.status, 1);
+  const report = JSON.parse(result.stdout);
+  assert.deepEqual(report.improved, [cases[0].id]);
+  assert.deepEqual(report.regressed, [cases[1].id]);
+  assert.equal(report.meanTimeDeltaMs, -25);
+  write('skills', -1);
+  assert.equal(compare().status, 0);
+  for (const change of [
+    (r) => r.pop(),
+    (r) => (r[1] = r[0]),
+    (r) => (r[2].error = 'timeout'),
+  ]) {
+    write('skills', -1, change);
+    assert.match(compare().stderr, /Invalid, incomplete or errored/);
+  }
 });

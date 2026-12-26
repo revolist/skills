@@ -19,3 +19,11 @@ The [runnable Playwright project](../assets/usage-demo/README.md) tests a record
 
 
 For a plugin that writes in different grid sections or attaches to grid events, exercise a pinned corner and two nested grids. Assert both the target and the neighboring grid or section. For provider-derived state, exercise the programmatic mutation APIs. For async features, let a canceled operation resolve after teardown at least once. The [plugin checks](../assets/usage-demo/tests/plugin-checks.spec.ts) show these cases.
+
+## Turn a reproduction into a regression test
+
+Start the host with the project's test server lifecycle. Wait for the expected cell and enabled action. An open port or an idle network does not establish grid readiness. For exploration inspect the live accessibility tree and refresh element references after a view change. For repeatable coverage use the project's locators and assertions.
+
+- Combine operations that can change identity. Filter, sort, reveal an offscreen record, edit, scroll away and back, then verify both that record and an unaffected neighbor. Trigger an unrelated parent render and verify the edit survives.
+- After Escape send the next navigation key without clicking. Assert the resulting active record or editor and unchanged data. Do not mask focus loss by refocusing in the helper.
+- For failures capture a trace, console errors and the smallest synthetic fixture. Confirm the test fails for the original reason, then passes with the fix. Rerun the affected suite without retries and report the command, browser and failures or skips. Keep traces with private data local.

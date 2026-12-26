@@ -14,3 +14,9 @@ For an imperative call, wait until the grid is initialized, get instances with `
 - **Editors** — keep the reusable control separate from the adapter handling commit, Escape, focus and disposal. Test an accepted edit, a rejected edit and cancellation after scrolling.
 
 These are starting points. Resolve the specific release's types and public exports before writing code.
+
+## Isolate a plugin regression
+
+Use a synthetic fixture on the same licensed or trial build. Capture a failing action and a control action. Compare Core alone where meaningful, the smallest supported plugin set and the full configuration. Preserve required dependencies, order and styles. For a trial-only build failure record the bundler, phase, resolved entry and optional imports. Keep private packages and keys out of public reproductions.
+
+Measure first usable data separately from interaction latency. For Pivot compare the same totals before and after each change. For Gantt scroll across a dependency, verify both endpoints after settling and cancel a drag. For remote grouping replay an out-of-order response after changing the filter. Repeatedly remount and verify one callback per operation. If the licensed environment is unavailable, identify precisely which checks remain open.

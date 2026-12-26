@@ -1,6 +1,6 @@
 ---
 name: revogrid-pro
-description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including server-side grouping, Pivot, Gantt, Scheduler and Kanban. Use when choosing an edition or extending a paid plugin configuration.
+description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including server-side grouping, Pivot, Gantt, Scheduler and Kanban. Use when choosing an edition or extending, testing or profiling a paid plugin configuration.
 ---
 
 # RevoGrid Pro integration
