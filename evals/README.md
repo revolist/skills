@@ -4,6 +4,10 @@
 
 `npm test` checks isolated project fixtures, resource links, grading failures and the TypeScript handlers extracted from the published editing reference. These tests run without an AI service.
 
+## Pivot, Gantt, Scheduler and Excel
+
+The [product benchmark](products/README.md) runs reviewed submissions against installed packages in Chromium. It includes a declaration discovery test and separate Trial and licensed installations.
+
 ## Behavioral task
 
 Give the agent this prompt in an isolated application with RevoGrid Core.
