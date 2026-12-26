@@ -76,3 +76,7 @@ The browser checks a virtual row, accepted and rejected edits, Escape, mixed and
 See [the opt-in code artifact evaluator](code/README.md) for a reviewed-code workflow with strict TypeScript checks, a production build and actual mounted-grid browser assertions. It supplements the 30 recall cases and synthetic cancellation checker with deterministic positive and negative controls; it never calls a model by itself.
 
 See the [independent agent results](agent-results.md) for a six-session comparison and its limitations.
+
+## Enterprise workflows
+
+The [five-framework benchmark](enterprise/README.md) runs History and remote pagination on the Pro Trial. It includes a locked opt-in fixture, controls and first-submission results. It requires a separate install.
