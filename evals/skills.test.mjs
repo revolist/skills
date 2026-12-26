@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 
-for (const name of ['revogrid', 'revogrid-pro', 'revogrid-upgrade']) {
+for (const name of ['revogrid', 'revogrid-pro', 'revogrid-upgrade', 'revogrid-design']) {
   test(name + ' is self-contained', () => {
     const base = 'skills/' + name + '/';
     const skill = readFileSync(base + 'SKILL.md', 'utf8');

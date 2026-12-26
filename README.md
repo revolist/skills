@@ -10,7 +10,7 @@ From the consuming project, run this with Node 22.20+.
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all three skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
+Setup installs all four skills and adds the [public RevoGrid MCP server](https://rv-grid.com/guide/mcp) for detected clients with project support. If setup cannot detect your client, or if you want to select it explicitly, repeat `--agent` for each target.
 
 ```sh
 npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code --agent cursor --agent github-copilot --agent gemini-cli --agent opencode --agent codex
@@ -43,6 +43,7 @@ Use `--skill revogrid` to install only Core or `--agent '*'` to target all clien
 | [revogrid](skills/revogrid/SKILL.md) | Add quantity validation to my React grid. Accept zero and reject negative quantities on edit and paste. Keep it Core only. |
 | [revogrid-pro](skills/revogrid-pro/SKILL.md) | Check which package provides Pivot and preserve my existing plugins when adding it. |
 | [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
+| [revogrid-design](skills/revogrid-design/SKILL.md) | Review my order grid at narrow widths and in dark mode. Keep keyboard editing fast and reuse our Revo UI toolbar. |
 
 Name the skill in your request if the agent does not pick it automatically. For example, use `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill. Pro packages retain their own license requirements.
 

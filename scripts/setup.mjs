@@ -8,7 +8,7 @@ import {
 } from 'skills';
 import { configureMcp, mcpTargetIds, supportsMcp } from './setup-mcp.mjs';
 
-const skillNames = ['revogrid', 'revogrid-pro', 'revogrid-upgrade'];
+const skillNames = ['revogrid', 'revogrid-pro', 'revogrid-upgrade', 'revogrid-design'];
 const source = 'revolist/skills';
 const skillAliases = {
   vscode: 'github-copilot',
