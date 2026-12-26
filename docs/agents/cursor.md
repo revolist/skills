@@ -12,11 +12,11 @@ From your consuming project, with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup --agent cursor
 ```
 
-**Combined setup scope:** Project or user. To install for your user instead, add `--global`. Restart or reopen the agent in the same project after setup.
+**Combined setup scope:** Project or user. To install for your user instead, add `--global`. The isolated user-level setup wrote skills under `~/.agents/skills` and MCP in `~/.cursor/mcp.json`. Actual paths may vary with your operating system and configured profile. Restart or reopen the agent in the same project after setup.
 
 ## Discover and use a skill
 
-Cursor's editor skill locations include `.cursor/skills` and `~/.cursor/skills`. Always check the installer output and actual path.
+In an isolated project installation, the current installer placed the skills in `.agents/skills`. Cursor also supports client-specific skill locations such as `.cursor/skills`; the effective discovery locations depend on your version and profile. Always check the installer output and actual path.
 
 Type `/` in the agent chat and select the skill if your version exposes it, or ask the agent to read the installed `revogrid/SKILL.md` and relevant references.
 
@@ -45,4 +45,4 @@ npx --yes --package=github:revolist/skills revogrid-setup --agent cursor --skill
 
 This attempts project-level skill installation without touching MCP. To install at user scope where supported, add `--global`. For manual installation and troubleshooting, see the [shared guide](README.md). If your client does not find the skill, point it to the installed `SKILL.md` within its full skill folder, including its resources.
 
-[Official client guidance](https://cursor.com/changelog/2-4) · [RevoGrid MCP](https://rv-grid.com/guide/mcp)
+[Official Cursor skills announcement](https://cursor.com/changelog/2-4) · [Current skills documentation (may redirect to the successor client)](https://cursor.com/docs/context/skills) · [RevoGrid MCP](https://rv-grid.com/guide/mcp)

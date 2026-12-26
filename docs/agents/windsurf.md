@@ -16,7 +16,7 @@ npx --yes --package=github:revolist/skills revogrid-setup --agent windsurf --glo
 
 ## Discover and use a skill
 
-Legacy Windsurf workspace skill discovery uses `.windsurf/skills`. The current [Devin Local customization guide](https://docs.devin.ai/desktop/devin-local/customizations) documents migrated paths; verify the active client's settings before copying files. Always check the installer output and actual path.
+In an isolated user-level installation, the current installer placed skills in `~/.agents/skills`. Legacy Windsurf workspace skill discovery also uses `.windsurf/skills`. The current [Devin Local customization guide](https://docs.devin.ai/desktop/devin-local/customizations) documents migrated paths; verify the active client's settings before copying files. Always check the installer output and actual path.
 
 Ask for `revogrid` by name, or select it if your client exposes a skill picker. If discovery fails, follow the skills-only/manual option below.
 
@@ -39,6 +39,6 @@ In your current client's MCP settings, add a remote HTTP server named `revogrid`
 npx --yes --package=github:revolist/skills revogrid-setup --agent windsurf --skills-only
 ```
 
-This attempts project-level skill installation without touching MCP. To install at user scope where supported, add `--global`. For manual installation and troubleshooting, see the [shared guide](README.md). If your client does not find the skill, point it to the installed `SKILL.md` within its full skill folder, including its resources.
+The isolated project-level skill-only installation placed the bundles in `.agents/skills` without writing any MCP configuration. To install at user scope where supported, add `--global`. For manual installation and troubleshooting, see the [shared guide](README.md). If your client does not find the skill, point it to the installed `SKILL.md` within its full skill folder, including its resources.
 
 [Official client guidance](https://docs.windsurf.com/es/windsurf/cascade/cascade) · [RevoGrid MCP](https://rv-grid.com/guide/mcp)

@@ -14,7 +14,7 @@ Run from the root of your consuming project with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all four skills and configures the public RevoGrid MCP server for detected agents that support combined project setup. Reopen your agent afterwards and approve the project or server if prompted.
+Setup installs all four skills by default and configures the public RevoGrid MCP server for detected agents that support combined project setup. Reopen your agent afterwards and approve the project or server if prompted.
 
 Prefer a specific agent? Choose its guide below. For example, install for Codex explicitly:
 
@@ -70,7 +70,7 @@ Use the skill name in your request if the agent does not discover it automatical
 | Teach workflows, architecture and test strategies | Retrieve versioned examples, migration notes and static checks |
 | Work with installed declarations without MCP | Optional connection; public endpoint needs no token |
 
-Setup preserves working RevoGrid MCP connections, including those with credentials; it reports name conflicts instead of replacing another server. Rerunning setup refreshes installed RevoGrid skill folders, so back up local modifications. For licensed access, follow the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/). Installing skills does not install product packages or grant licensed features.
+Setup preserves existing matching RevoGrid MCP entries, including credentials; matching the URL does not verify connectivity. It reports name conflicts instead of replacing another server. Rerunning setup refreshes installed RevoGrid skill folders, so back up local modifications. Setup honors the skills CLI configuration and may update its lockfiles; review the resulting changes. For Pro and Enterprise documentation and current MCP guidance, see the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/). Installing skills or MCP does not install product packages or grant licensed features.
 
 ## Guides and examples
 

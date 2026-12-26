@@ -16,7 +16,7 @@ npx --yes --package=github:revolist/skills revogrid-setup --agent antigravity --
 
 ## Discover and use a skill
 
-Look for the installed skill folder using your client's discovery locations; current Antigravity documentation recognizes shared `.agents/skills` in workspaces. Always check the installer output and actual path.
+In an isolated user-level installation, the current installer placed skills in `~/.gemini/config/skills`. Current Antigravity documentation also recognizes shared `.agents/skills` in workspaces. Always check the installer output and actual path.
 
 Invoke `/revogrid` in a version that exposes skill slash commands, or ask it to use the skill by name. Check `/skills reload` if the version supports it. Current Antigravity docs describe workspace `.agents/skills` and user `~/.gemini/config/skills`; older profiles can differ.
 
@@ -39,6 +39,6 @@ See [Antigravity MCP documentation](https://antigravity.google/docs/mcp/) for th
 npx --yes --package=github:revolist/skills revogrid-setup --agent antigravity --skills-only
 ```
 
-This attempts project-level skill installation without touching MCP. To install at user scope where supported, add `--global`. For manual installation and troubleshooting, see the [shared guide](README.md). If your client does not find the skill, point it to the installed `SKILL.md` within its full skill folder, including its resources.
+The isolated project-level skill-only installation placed the bundles in `.agents/skills` without writing any MCP configuration. To install at user scope where supported, add `--global`. For manual installation and troubleshooting, see the [shared guide](README.md). If your client does not find the skill, point it to the installed `SKILL.md` within its full skill folder, including its resources.
 
 [Official client guidance](https://antigravity.google/docs/skills/) · [RevoGrid MCP](https://rv-grid.com/guide/mcp)

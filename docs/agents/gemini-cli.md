@@ -12,11 +12,11 @@ From your consuming project, with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup --agent gemini-cli
 ```
 
-**Combined setup scope:** Project or user. To install for your user instead, add `--global`. Restart or reopen the agent in the same project after setup.
+**Combined setup scope:** Project or user. To install for your user instead, add `--global`. The isolated user-level setup wrote skills under `~/.agents/skills` and MCP in `~/.gemini/settings.json`. Actual paths may vary with your operating system and configured profile. Restart or reopen the agent in the same project after setup.
 
 ## Discover and use a skill
 
-Gemini CLI supports `.gemini/skills` and `~/.gemini/skills`; also check any compatible shared discovery paths used by your version. Always check the installer output and actual path.
+In an isolated project installation, the current installer placed the skills in `.agents/skills`. Gemini CLI also supports `.gemini/skills` and `~/.gemini/skills`; check the active client's discovery settings. Always check the installer output and actual path.
 
 Run `/skills` to inspect available skills, reload the discovery list when needed, and confirm activation if Gemini requests permission.
 

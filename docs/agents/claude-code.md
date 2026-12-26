@@ -12,11 +12,11 @@ From your consuming project, with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code
 ```
 
-**Combined setup scope:** Project or user. To install for your user instead, add `--global`. Restart or reopen the agent in the same project after setup.
+**Combined setup scope:** Project or user. To install for your user instead, add `--global`. The isolated user-level setup wrote skills under `~/.claude/skills` and MCP in `~/.claude.json`. Actual paths may vary with your operating system and configured profile. Restart or reopen the agent in the same project after setup.
 
 ## Discover and use a skill
 
-Claude Code discovers `.claude/skills` in the project or `~/.claude/skills` for the user. Always check the installer output and actual path.
+In an isolated project installation, the current installer placed the skills in `.claude/skills`; Claude Code also discovers user skills in `~/.claude/skills`. Always check the installer output and actual path.
 
 Enter `/revogrid`, `/revogrid-pro`, `/revogrid-upgrade`, or `/revogrid-design` in the session, or ask naturally.
 

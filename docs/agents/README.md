@@ -20,7 +20,7 @@ This table documents the primary named integrations in this repository. The actu
 
 ## What changes during setup?
 
-- Installs a complete copy of the four RevoGrid skill folders for the selected client and scope.
+- Installs the four RevoGrid skill bundles by default for the selected client and scope, subject to your skills CLI configuration. The installer copies or links the skill folders and may update `skills-lock.json` or its user-level lockfile.
 - For combined setup, adds the public RevoGrid MCP server to the supported client configuration. Existing connections with the same server URL remain untouched, even when named differently or carrying authentication.
 - If the name `revogrid` already points to another URL, setup reports a conflict rather than overwriting it.
 - Does not install RevoGrid packages or grant a Pro license. Use your project's normal package manager and existing license entitlements.
@@ -49,7 +49,7 @@ For agents supporting remote Streamable HTTP MCP, add the following using the cl
 - Transport: Streamable HTTP
 - Authentication: none for the public endpoint
 
-Licensed users should follow the [Pro MCP setup guide](https://pro.rv-grid.com/guides/ai-mcp/). Do not put credentials in version control.
+For Pro and Enterprise documentation and current MCP guidance, see the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/). Installing skills or MCP does not grant product package access. Do not put credentials in version control.
 
 ## Verify the setup
 
@@ -72,4 +72,4 @@ Licensed users should follow the [Pro MCP setup guide](https://pro.rv-grid.com/g
 
 ## Keep it reproducible
 
-Use a version-controlled agent setup where the client supports project scope; review team policy before committing configuration. Skills and MCP give the agent guidance and documentation access, not automatic correctness. See the [evaluation guide](../../evals/README.md) for controlled skill testing.
+Use a version-controlled agent setup where the client supports project scope; review team policy before committing configuration. The GitHub-based `npx` quickstart follows the repository's default branch. For repeatable team builds, record the reviewed commit and installer settings. Skills and MCP give the agent guidance and documentation access, not automatic correctness. See the [evaluation guide](../../evals/README.md) for controlled skill testing.

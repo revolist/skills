@@ -12,11 +12,11 @@ From your consuming project, with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup --agent codex
 ```
 
-**Combined setup scope:** Project or user. To install for your user instead, add `--global`. Restart or reopen the agent in the same project after setup.
+**Combined setup scope:** Project or user. To install for your user instead, add `--global`. The isolated user-level setup wrote skills under `~/.agents/skills` and MCP under `~/.codex/config.toml`. Actual paths may vary with your operating system and configured profile. Restart or reopen the agent in the same project after setup.
 
 ## Discover and use a skill
 
-Codex normally discovers `.agents/skills` in the project or `~/.agents/skills` at user level. The project path is also covered by the repository's installer test. Always check the installer output and actual path.
+In an isolated project installation, the current installer placed the skills in `.agents/skills`. Codex also normally discovers user skills in `~/.agents/skills`. Always check the installer output and actual path.
 
 Use `/skills` to inspect available skills, or enter `$revogrid` directly in the prompt.
 

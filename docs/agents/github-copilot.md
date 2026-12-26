@@ -12,11 +12,20 @@ From your consuming project, with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup --agent github-copilot
 ```
 
-**Combined setup scope:** Project or user. To install for your user instead, add `--global`. Restart or reopen the agent in the same project after setup.
+**Combined setup scope:** Project or user. To install for your user instead, add `--global`. The isolated user-level setup wrote skills under `~/.agents/skills`, CLI MCP in `~/.copilot/mcp-config.json`, and editor MCP in the VS Code profile (`Code/User/mcp.json` under the Linux XDG config directory used in testing). Actual paths may vary with your operating system and configured profile. Restart or reopen the agent in the same project after setup.
+
+To target just one MCP client:
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup --agent github-copilot-cli
+npx --yes --package=github:revolist/skills revogrid-setup --agent vscode
+```
+
+Run only the command for the client you use.
 
 ## Discover and use a skill
 
-Copilot recognizes `.github/skills` in a project and supports user skill discovery, including `~/.copilot/skills` in the CLI. Always check the installer output and actual path.
+In an isolated project installation, the current installer placed the skills in `.agents/skills`. Copilot also recognizes `.github/skills` in a project and user skill locations, including `~/.copilot/skills` in the CLI. Always check the installer output and actual path.
 
 In Copilot CLI, `/skills` lists and manages available skills. In VS Code, select the intended chat agent and run Chat: Open Customizations → Skills; select a skill from the slash picker or ask by name.
 
