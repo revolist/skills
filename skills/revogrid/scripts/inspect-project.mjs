@@ -60,7 +60,7 @@ const isPackageName = (name) =>
   typeof name === 'string' && npmName.test(name) && !/\s/.test(name);
 const revolistName = /^@revolist\/[a-z0-9-]+$/;
 const productName =
-  /^@revolist\/(?:revogrid-(?:pro|enterprise|essential|collaborative-editing)|rv-pro-trial|(?:pivot|gantt|scheduler|kanban|charts)(?:-trial)?)$/;
+  /^@revolist\/(?:revogrid-(?:pro|enterprise|essential|collaborative-editing)|rv-pro-trial|reporting|(?:pivot|gantt|scheduler|kanban|charts)(?:-trial)?)$/;
 const packages = {};
 const warnings = [];
 function installed(dir, name) {
