@@ -4,7 +4,7 @@
 
 [RevoGrid](https://rv-grid.com/) · [Agent setup guides](docs/agents/README.md) · [MCP documentation](https://rv-grid.com/guide/mcp) · [Examples and evaluations](evals/README.md)
 
-Give your coding agent practical workflows for building, debugging, upgrading and designing RevoGrid applications. Skills provide reusable instructions, local examples and checks. The optional RevoGrid Model Context Protocol (MCP) server gives compatible agents access to versioned documentation and migration references.
+Give Claude Code, Codex, Cursor, GitHub Copilot, and other supported AI coding agents practical workflows for building, debugging, upgrading and designing RevoGrid applications. Skills provide reusable instructions, local examples and checks. The optional RevoGrid Model Context Protocol (MCP) server gives compatible agents access to versioned documentation and migration references.
 
 ## Get started
 
@@ -87,6 +87,16 @@ Use the skill name in your request if the agent does not discover it automatical
 | Work with installed declarations without MCP | Optional connection; public endpoint needs no token |
 
 Setup preserves existing matching RevoGrid MCP entries, including credentials; matching the URL does not verify connectivity. It reports name conflicts instead of replacing another server. Rerunning setup refreshes installed RevoGrid skill folders, so back up local modifications. Setup honors the skills CLI configuration and may update its lockfiles; review the resulting changes. For Pro and Enterprise documentation and current MCP guidance, see the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/). Installing skills or MCP does not install product packages or grant licensed features.
+
+## Reproducible coding evaluations
+
+Our December 2026 AI agent benchmark evaluated 48 submissions generated with Codex across three rounds on two RevoGrid Core 4.35.0 tasks: editing validation and CSV export. A pass required strict TypeScript, a production build, and browser behavior checks on the first attempt.
+
+In the final round, the Agent Skills, MCP, and combined setups each passed 4/4 attempts, compared with 1/4 without additional resources. The study supplied the skill instructions and task-specific references explicitly; the tasks are close to existing Core skill examples. It does not evaluate automatic skill discovery or establish equivalent results for other agents, frameworks, or products. Evaluator calibration tests are separate from recorded Codex submissions.
+
+- [Benchmark report and published submissions](https://github.com/revolist/revogrid-docs/blob/main/blog/revogrid-ai-agent-benchmark.md)
+- [Pinned task definitions and evaluator](https://github.com/revolist/skills/tree/3ca1faff8f7ed08ab2c4a343a26003942e00df1e/evals/code)
+- [Original evaluation PR](https://github.com/revolist/revogrid-docs/pull/114)
 
 ## Guides and examples
 
