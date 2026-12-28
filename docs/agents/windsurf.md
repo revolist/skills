@@ -20,6 +20,8 @@ In an isolated user-level installation, the current installer placed skills in `
 
 Ask for `revogrid` by name, or select it if your client exposes a skill picker. If discovery fails, follow the skills-only/manual option below.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use revogrid-design to improve the toolbar and selection behavior without duplicating existing UI components. Verify it in the local app.

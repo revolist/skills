@@ -8,7 +8,11 @@ import {
 } from 'skills';
 import { configureMcp, mcpTargetIds, supportsMcp } from './setup-mcp.mjs';
 
-const skillNames = ['revogrid', 'revogrid-pro', 'revogrid-upgrade', 'revogrid-design'];
+const skillNames = [
+  'revogrid', 'revogrid-pro', 'revogrid-upgrade', 'revogrid-design',
+  'revogrid-pivot', 'revogrid-gantt', 'revogrid-scheduler',
+  'revogrid-spreadsheet', 'revogrid-kanban', 'revogrid-reporting',
+];
 const source = 'revolist/skills';
 const skillAliases = {
   vscode: 'github-copilot',
@@ -29,8 +33,13 @@ async function setup({
   agent = [],
   global,
   'skills-only': skillsOnly,
+  skill = [],
   source: installSource,
 }) {
+  const selectedSkills = skill.length ? [...new Set(skill)] : skillNames;
+  for (const name of selectedSkills) {
+    if (!skillNames.includes(name)) throw new Error('Unknown RevoGrid skill: ' + name);
+  }
   const cwd = process.cwd();
   const { config } = await loadConfig({
     cwd,
@@ -69,7 +78,7 @@ async function setup({
     config,
     scope: global ? 'global' : 'project',
     agents: [...new Set(targets.map(({ skillAgent }) => skillAgent))],
-    skills: skillNames,
+    skills: selectedSkills,
     telemetry: false,
   });
   const failed = new Set(
@@ -101,6 +110,7 @@ try {
   const { values } = parseArgs({
     options: {
       agent: { type: 'string', multiple: true },
+      skill: { type: 'string', multiple: true },
       global: { type: 'boolean', short: 'g' },
       'skills-only': { type: 'boolean' },
       source: { type: 'string' },
@@ -109,7 +119,7 @@ try {
   });
   if (values.help) {
     console.log(
-      'Usage: revogrid-setup [--agent CLIENT]... [--global] [--skills-only]',
+      'Usage: revogrid-setup [--agent CLIENT]... [--global] [--skills-only] [--skill NAME]...',
     );
     console.log(
       'Project scope is the default. Without --agent, setup uses detected clients.',

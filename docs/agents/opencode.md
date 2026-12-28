@@ -20,6 +20,8 @@ In an isolated project installation, the current installer placed the skills in 
 
 Ask the agent to load the `revogrid` skill; OpenCode exposes the skill tool for permitted skills. If discovery is blocked, review your skill permissions or explicitly point to the installed file.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use revogrid to inspect our data-loading plugin. Keep remote filtering and the grid's state ownership intact, then test a failed request and retry.

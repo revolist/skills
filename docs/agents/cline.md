@@ -20,6 +20,8 @@ In an isolated user-level installation, the current installer placed skills in `
 
 Inspect the Skills tab (via the scale icon in the Cline panel) and invoke `/revogrid` from chat, or point Cline to the full installed skill folder if your version cannot discover skills automatically.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use revogrid to diagnose a broken paste workflow. Reproduce in a browser and keep the fix at the grid/plugin layer rather than creating a demo workaround.

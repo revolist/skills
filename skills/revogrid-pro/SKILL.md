@@ -1,9 +1,11 @@
 ---
 name: revogrid-pro
-description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including History, remote pagination, server-side grouping, Pivot, Gantt, Scheduler and Kanban. Use when choosing an edition or extending, testing or profiling a paid plugin configuration.
+description: Determine whether a RevoGrid feature requires Pro and integrate or troubleshoot paid plugins, including History, remote pagination and server-side grouping. Use when choosing an edition, resolving package or plugin boundaries, or integrating shared Pro features. For dedicated product workflows, load the matching product skill.
 ---
 
 # RevoGrid Pro integration
+
+Use the matching product skill for product-specific decisions: `revogrid-pivot` (analytical aggregation), `revogrid-gantt` (task dependency planning), `revogrid-scheduler` (resource events), `revogrid-spreadsheet` (Excel, formulas and Workbook), `revogrid-kanban` (card stages), or `revogrid-reporting` (financial statements). If several are involved, load only the skills whose behavior you change or test. If a specialized skill is unavailable, use installed declarations and the matching documentation section.
 
 For undo, redo or paged data, read [History and remote pagination](references/history-pagination.md) before choosing event handlers or loader signatures. With History, validate the native `beforegrideditresolve` patches. Pagination uses positional `loadData` arguments.
 

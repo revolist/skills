@@ -14,7 +14,7 @@ Run from the root of your consuming project with Node.js 22.20+:
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all four skills by default and configures the public RevoGrid MCP server for detected agents that support combined project setup. Reopen your agent afterwards and approve the project or server if prompted.
+Setup installs all ten skills by default and configures the public RevoGrid MCP server for detected agents that support combined project setup. Reopen your agent afterwards and approve the project or server if prompted.
 
 Prefer a specific agent? Choose its guide below. For example, install for Codex explicitly:
 
@@ -51,14 +51,30 @@ npx skills add revolist/skills
 
 The standard installer lets you choose the agent and scope. Use `--skill revogrid` to install only Core, or `--agent '*'` to target all [supported skills CLI clients](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). You can also use `--skills-only` with the RevoGrid setup command. For clients without native discovery, copy the complete skill folder and [reference it explicitly](docs/agents/README.md#other-agents-and-restricted-environments).
 
-## Four skills, four workflows
+## Shared workflows and product skills
 
 | Skill | When to use it | Try asking your agent |
 |---|---|---|
 | [revogrid](skills/revogrid/SKILL.md) | Build and debug Core grids, plugins and data workflows. | Add quantity validation to my React grid. Accept zero and reject negatives on edit and paste. Keep it Core only. |
-| [revogrid-pro](skills/revogrid-pro/SKILL.md) | Integrate Pro/Trial features, identify packages and plugin boundaries. | Check which package provides Pivot and preserve my existing plugins when adding it. |
+| [revogrid-pro](skills/revogrid-pro/SKILL.md) | Integrate shared Pro/Trial features, identify packages and plugin boundaries. | Check which edition provides History and preserve my existing plugins. |
 | [revogrid-upgrade](skills/revogrid-upgrade/SKILL.md) | Plan safe migrations against the actual installed versions. | Plan a Core upgrade for my Vue app. Check the wrapper's resolved Core version and list changes by file. |
 | [revogrid-design](skills/revogrid-design/SKILL.md) | Improve real grid UI, keyboard UX and responsive design. | Review my order grid at narrow widths and in dark mode. Keep keyboard editing fast and reuse our Revo UI toolbar. |
+| [revogrid-pivot](skills/revogrid-pivot/SKILL.md) | Explore analytical facts, measures, totals and drill-through. | Build a regional sales Pivot and verify raw-data totals. |
+| [revogrid-gantt](skills/revogrid-gantt/SKILL.md) | Plan task dependencies, calendars, baselines and timelines. | Move a task and verify successors and dependency dates. |
+| [revogrid-scheduler](skills/revogrid-scheduler/SKILL.md) | Book resources, validate availability and event conflicts. | Move a booking between rooms and check overlap rules. |
+| [revogrid-spreadsheet](skills/revogrid-spreadsheet/SKILL.md) | Edit formulas, Excel workbooks and XLSX import/export. | Edit a two-sheet workbook and verify cross-sheet undo and export. |
+| [revogrid-kanban](skills/revogrid-kanban/SKILL.md) | Manage cards, stage moves and remote board state. | Move cards in a paginated sales pipeline and verify persistence. |
+| [revogrid-reporting](skills/revogrid-reporting/SKILL.md) | Build defined financial statements (preview where available). | Create a P&L with actual/budget variance and drill-through. |
+
+The shared skills cover edition, integration, design and upgrades. Select only the product workflows involved in the task: e.g. Pivot for analytical exploration, Reporting for a statement-defined P&L, Gantt for dependency planning and Scheduler for resource bookings.
+
+Select folders explicitly with the combined setup command (repeatable):
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup --agent codex --skill revogrid --skill revogrid-pro --skill revogrid-pivot
+```
+
+Without `--skill` all ten are installed. The selection installs exactly the named skills, not dependencies automatically, and does not remove previously installed skills.
 
 Use the skill name in your request if the agent does not discover it automatically, for example `/revogrid` in Claude Code or `$revogrid` in Codex. Optional Codex UI metadata lives in `agents/openai.yaml` within each skill.
 

@@ -219,3 +219,22 @@ test('resolves aliases for Core and wrappers through workspace symlinks', (t) =>
   assert.deepEqual(result.coreVersions, ['4.35.0']);
   assert.deepEqual(result.files.map(file => file.path), ['src/Grid.tsx']);
 });
+
+test('detects Reporting preview and its custom import alias without inventing a Trial package', (t) => {
+  const name = '@revolist/reporting';
+  const { put, run } = fixture(t, {
+    dependencies: {
+      [name]: '0.1.0',
+      'company-report': 'npm:@revolist/reporting@0.1.0',
+      '@revolist/reporting-trial': '0.1.0',
+    },
+  });
+  put('node_modules/' + name + '/package.json', { name, version: '0.1.0', private: true });
+  put('node_modules/company-report/package.json', { name, version: '0.1.0', private: true });
+  put('src/Report.ts', "import { statement } from 'company-report';");
+  const result = run();
+  assert.deepEqual(result.productPackages, [name, 'company-report']);
+  assert.equal(result.packages[name].installedName, name);
+  assert.equal(result.packages['company-report'].alias, name);
+  assert.deepEqual(result.files.map(file => file.path), ['src/Report.ts']);
+});
