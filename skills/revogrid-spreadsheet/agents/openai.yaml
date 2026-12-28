@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Spreadsheet"
+  short_description: "Build and test Spreadsheet workflows"
+  default_prompt: "Use $revogrid-spreadsheet to implement the requested product workflow and verify its actual behavior."

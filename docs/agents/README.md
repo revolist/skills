@@ -20,13 +20,17 @@ This table documents the primary named integrations in this repository. The actu
 
 ## What changes during setup?
 
-- Installs the four RevoGrid skill bundles by default for the selected client and scope, subject to your skills CLI configuration. The installer copies or links the skill folders and may update `skills-lock.json` or its user-level lockfile.
+- Installs the ten RevoGrid skill bundles by default for the selected client and scope, subject to your skills CLI configuration. The installer copies or links the skill folders and may update `skills-lock.json` or its user-level lockfile.
 - For combined setup, adds the public RevoGrid MCP server to the supported client configuration. Existing connections with the same server URL remain untouched, even when named differently or carrying authentication.
 - If the name `revogrid` already points to another URL, setup reports a conflict rather than overwriting it.
 - Does not install RevoGrid packages or grant a Pro license. Use your project's normal package manager and existing license entitlements.
 - Rerunning setup refreshes installed RevoGrid skill folders. Back up changes you made to those folders before updating.
 
 Inspect the printed results and effective configuration. Installation success means the installer wrote its files, not that every client version has loaded them or that MCP is reachable.
+
+## Choose product skills
+
+The [shared and product skill table](../../README.md#shared-workflows-and-product-skills) lists the ten skills and example tasks. Both combined setup and the standard skills CLI support repeatable `--skill NAME`. For example, choose `--skill revogrid --skill revogrid-pro --skill revogrid-scheduler` for resource booking. Combined setup installs exactly the named skills (all ten when omitted), without removing prior installed skills. Load only relevant product workflows during the session.
 
 ## Other agents and restricted environments
 

@@ -29,6 +29,8 @@ In an isolated project installation, the current installer placed the skills in 
 
 In Copilot CLI, `/skills` lists and manages available skills. In VS Code, select the intended chat agent and run Chat: Open Customizations → Skills; select a skill from the slash picker or ask by name.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use revogrid-upgrade to plan the grid version upgrade from the installed dependencies and migration guide, then run the project's targeted tests and list unresolved changes.

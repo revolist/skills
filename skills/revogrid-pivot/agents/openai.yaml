@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Pivot"
+  short_description: "Build and test Pivot workflows"
+  default_prompt: "Use $revogrid-pivot to implement the requested product workflow and verify its actual behavior."

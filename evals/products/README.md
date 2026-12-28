@@ -30,7 +30,7 @@ Both modes use the same import names. The Trial manifest aliases them to Trial p
 
 ## Run new agents
 
-Use fresh sessions with identical model settings. Provide only the task text and access to installed manifests and declarations. In assisted sessions include the four skill directories at the chosen revision and allow their declaration reader. Withhold grading files, control code, prior answers, web access, compilation, tests and feedback. Preserve the first four modules and evidence. Ask the same session for an object keyed by ID from the prompts below, then score independently.
+Use fresh sessions with identical model settings. Provide only the task text and access to installed manifests and declarations. In assisted sessions include the relevant skill directories at the chosen revision and allow their declaration reader. Withhold grading files, control code, prior answers, web access, compilation, tests and feedback. Preserve the first four modules and evidence. Ask the same session for an object keyed by ID from the prompts below, then score independently.
 
 ```sh
 node recall.mjs --prompts
@@ -59,3 +59,14 @@ All four controls passed. Core 4.35.0, TypeScript 5.9.3, Playwright 1.58.2 and C
 **Licensed Pro 4.13.4 remains unverified.** The private registry rejected installation with HTTP 401. There is no paid score. Replay the archived modules unchanged in the licensed environment to test portability. A new generation experiment with paid declarations would answer a separate question.
 
 This small repeat measures the specific repairs on the same prompts. It does not establish a general improvement on unseen tasks. Agents shared a filesystem with instructions limiting access. Per-agent token counts and reliable elapsed times were unavailable.
+
+## Product skill routing benchmark
+
+The [routing prompts](routing.mjs) test selection before any implementation. Give an independent agent the skill names and descriptions at the tested revision, plus the prompts (one fresh session per case); withhold the scorer, expected answers, prior submissions and other project data. Ask it to return the names of all skills needed for the requested behavior. Record only the selected names, not an explanation. Assemble one JSON object keyed by prompt ID, then score it:
+
+```sh
+node evals/products/routing.mjs --prompts
+node evals/products/routing.mjs /path/to/answers.json
+```
+
+Shared skills are permitted but not required by the routing scorer. A wrong or extra product, missing product, invalid name or duplicate fails the case. Compare routing and first-attempt application success independently; routing alone is not evidence that the implementation works. Existing saved product attempts are historical and must not be relabeled as results of this split. The four product control modules still serve as executable behavior examples; Kanban and Reporting routing cases are not browser-integration benchmarks.

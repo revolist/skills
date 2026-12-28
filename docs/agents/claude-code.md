@@ -20,6 +20,8 @@ In an isolated project installation, the current installer placed the skills in 
 
 Enter `/revogrid`, `/revogrid-pro`, `/revogrid-upgrade`, or `/revogrid-design` in the session, or ask naturally.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use /revogrid to add quantity validation to our React grid. Accept zero, reject negative values on edit and paste, and test keyboard navigation.

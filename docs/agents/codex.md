@@ -20,6 +20,8 @@ In an isolated project installation, the current installer placed the skills in 
 
 Use `/skills` to inspect available skills, or enter `$revogrid` directly in the prompt.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Audit my Vue grid with $revogrid. Inspect the resolved wrapper and Core versions, find the row identity issue, and add an interaction regression test.

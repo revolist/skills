@@ -1,0 +1,4 @@
+interface:
+  display_name: "RevoGrid Reporting"
+  short_description: "Build and test Reporting workflows"
+  default_prompt: "Use $revogrid-reporting to implement the requested product workflow and verify its actual behavior."

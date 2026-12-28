@@ -184,6 +184,13 @@ test('installer copies complete skills into a fresh consuming project', (t) => {
     'revogrid/assets/plugin-demo/main.ts',
     'revogrid-pro/SKILL.md',
     'revogrid-pro/references/integration.md',
+    'revogrid-design/SKILL.md',
+    'revogrid-pivot/SKILL.md',
+    'revogrid-gantt/SKILL.md',
+    'revogrid-scheduler/SKILL.md',
+    'revogrid-spreadsheet/SKILL.md',
+    'revogrid-kanban/SKILL.md',
+    'revogrid-reporting/SKILL.md',
     'revogrid-upgrade/SKILL.md',
     'revogrid-upgrade/references/checklist.md',
   ]) {
@@ -204,4 +211,30 @@ test('installer copies complete skills into a fresh consuming project', (t) => {
   execFileSync(process.execPath, args, { cwd, env });
   assert.equal(readFileSync(join(cwd, '.codex/config.toml'), 'utf8'), config);
   assert.equal(readFileSync(join(cwd, 'package.json'), 'utf8'), manifest);
+});
+
+test('selective install includes only explicit skills, deduplicates and rejects unknown names', (t) => {
+  const scratch = project(t);
+  const cwd = join(scratch, 'app');
+  const home = join(scratch, 'home');
+  mkdirSync(cwd);
+  mkdirSync(home);
+  writeFileSync(join(cwd, 'package.json'), '{}');
+  const repo = resolve('.');
+  const args = [join(repo, 'scripts/setup.mjs'), '--source', repo, '--agent', 'codex', '--skills-only'];
+  const env = {...process.env, HOME: home, USERPROFILE: home, CODEX_HOME: join(home, '.codex'), XDG_CONFIG_HOME: join(home, '.config')};
+  const installed = join(cwd, '.agents/skills');
+  assert.throws(() => execFileSync(process.execPath, [...args, '--skill', 'revogrid-unknown'], { cwd, env, stdio: 'pipe' }));
+  assert.equal(existsSync(installed), false);
+  execFileSync(process.execPath, [...args, '--skill', 'revogrid-pro', '--skill', 'revogrid-pivot', '--skill', 'revogrid-pivot'], { cwd, env });
+  for (const name of ['revogrid-pro', 'revogrid-pivot']) {
+    assert.equal(readFileSync(join(installed, name, 'SKILL.md'), 'utf8'), readFileSync(join(repo, 'skills', name, 'SKILL.md'), 'utf8'));
+  }
+  for (const name of ['revogrid', 'revogrid-upgrade', 'revogrid-design', 'revogrid-gantt', 'revogrid-scheduler', 'revogrid-spreadsheet', 'revogrid-kanban', 'revogrid-reporting']) {
+    assert.equal(existsSync(join(installed, name)), false, name);
+  }
+  execFileSync(process.execPath, [...args, '--skill', 'revogrid-gantt'], { cwd, env });
+  assert.equal(existsSync(join(installed, 'revogrid-pivot/SKILL.md')), true);
+  assert.equal(existsSync(join(installed, 'revogrid-gantt/SKILL.md')), true);
+  assert.equal(existsSync(join(cwd, '.codex/config.toml')), false);
 });

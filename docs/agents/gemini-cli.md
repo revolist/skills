@@ -20,9 +20,11 @@ In an isolated project installation, the current installer placed the skills in 
 
 Run `/skills` to inspect available skills, reload the discovery list when needed, and confirm activation if Gemini requests permission.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
-> Use revogrid-pro to inspect a Pivot integration, identify the installed edition and package aliases, preserve existing plugins and verify numerical totals.
+> Use revogrid-pivot and revogrid-pro to inspect a Pivot integration, identify the installed edition and package aliases, preserve existing plugins and verify numerical totals.
 
 The agent should inspect your actual project and installed declarations, identify the relevant skill, propose or make a scoped change, and report which tests it ran. Review generated code and test results; loading a skill is not proof that the output works.
 

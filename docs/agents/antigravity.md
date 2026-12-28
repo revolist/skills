@@ -20,6 +20,8 @@ In an isolated user-level installation, the current installer placed skills in `
 
 Invoke `/revogrid` in a version that exposes skill slash commands, or ask it to use the skill by name. Check `/skills reload` if the version supports it. Current Antigravity docs describe workspace `.agents/skills` and user `~/.gemini/config/skills`; older profiles can differ.
 
+Choose a specialized workflow from the [product skill table](../../README.md#shared-workflows-and-product-skills) (e.g. `revogrid-spreadsheet` for Workbook or `revogrid-scheduler` for bookings). For selective setup, append repeatable `--skill NAME` options to the command above.
+
 Try this prompt:
 
 > Use revogrid and revogrid-design to build an editable inventory grid from the installed packages. Keep a virtualized grid, keyboard workflow, and visible validation feedback; show browser test results.
