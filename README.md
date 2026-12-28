@@ -4,7 +4,7 @@
 
 [RevoGrid](https://rv-grid.com/) · [Agent setup guides](docs/agents/README.md) · [MCP documentation](https://rv-grid.com/guide/mcp) · [Examples and evaluations](evals/README.md)
 
-Give your coding agent practical workflows for building, debugging, upgrading and designing RevoGrid applications. Skills provide reusable instructions, local examples and checks. The optional RevoGrid Model Context Protocol (MCP) server gives compatible agents access to versioned documentation and migration references.
+Give Claude Code, Codex, Cursor, GitHub Copilot, and other supported AI coding agents practical workflows for building, debugging, upgrading and designing RevoGrid applications. Skills provide reusable instructions, local examples and checks. The optional RevoGrid Model Context Protocol (MCP) server gives compatible agents access to versioned documentation and migration references.
 
 ## Get started
 
@@ -74,7 +74,7 @@ Setup preserves existing matching RevoGrid MCP entries, including credentials; m
 
 ## Reproducible coding evaluations
 
-Our December 2026 study evaluated 48 Codex submissions across three rounds on two RevoGrid Core 4.35.0 tasks: editing validation and CSV export. A pass required strict TypeScript, a production build, and browser behavior checks on the first attempt.
+Our December 2026 AI agent benchmark evaluated 48 submissions generated with Codex across three rounds on two RevoGrid Core 4.35.0 tasks: editing validation and CSV export. A pass required strict TypeScript, a production build, and browser behavior checks on the first attempt.
 
 In the final round, the Agent Skills, MCP, and combined setups each passed 4/4 attempts, compared with 1/4 without additional resources. The study supplied the skill instructions and task-specific references explicitly; the tasks are close to existing Core skill examples. It does not evaluate automatic skill discovery or establish equivalent results for other agents, frameworks, or products. Evaluator calibration tests are separate from recorded Codex submissions.
 
